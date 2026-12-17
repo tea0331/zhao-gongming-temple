@@ -454,6 +454,46 @@ section{position:relative;z-index:1}
 .annual-usd{font-size:14px;color:var(--ink-2)}
 .annual-card p:not(.annual-price){font-size:13px;color:var(--ink-1);margin-bottom:20px}
 
+/* ===== P0 阶梯牌位 · 转化强化 ===== */
+/* 阶梯错位：信众最低、福信居中抬高、虔信最高 */
+.plan-card.tier-1{margin-top:44px}
+.plan-card.tier-2{margin-top:0;transform:scale(1.06);z-index:2;border-color:var(--gold)}
+.plan-card.tier-3{margin-top:22px}
+.plan-card.tier-2:hover{transform:scale(1.06) translateY(-4px)}
+/* 主推卡底部转化提示 */
+.plan-card.tier-2 .plan-features::after{
+  content:'✦ 多数善信的选择';display:block;text-align:center;
+  font-size:11px;color:var(--gold);letter-spacing:2px;margin-top:14px;opacity:.85;
+}
+/* 年费 · 鎏金顶级牌位 */
+.annual-card{
+  position:relative;padding:36px 32px;
+  background:linear-gradient(155deg,#2a2010 0%,#1a1409 55%,#241a0c 100%);
+  border:1px solid var(--gold);
+  box-shadow:0 0 40px var(--gold-glow),inset 0 0 30px rgba(201,162,75,.08),var(--shadow-card);
+}
+.annual-card::before{
+  content:'';position:absolute;inset:6px;border:1px solid rgba(201,162,75,.25);
+  border-radius:2px;pointer-events:none;
+}
+.annual-crown{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  padding:4px 22px;font-size:12px;letter-spacing:3px;white-space:nowrap;
+  color:#1a1206;font-weight:700;
+  background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt),var(--gold),var(--gold-lt),var(--gold-dk));
+  border-radius:2px;box-shadow:0 2px 14px var(--gold-glow);
+}
+.annual-perks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:6px 0 22px}
+.annual-perks span{font-size:12px;color:var(--gold-lt);letter-spacing:1px}
+/* 首屏双 CTA */
+.hero-cta-group{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn-hero-secondary{
+  margin-top:6px;padding:15px 30px;font-size:14px;letter-spacing:2px;text-decoration:none;
+  color:var(--gold-lt);background:rgba(201,162,75,.06);
+  border:1px solid var(--gold);border-radius:2px;transition:var(--tr);
+}
+.btn-hero-secondary:hover{background:rgba(201,162,75,.16);box-shadow:var(--shadow-gold);transform:translateY(-2px)}
+
 /* ============ 开光法会 ============ */
 .kaiguang-container{max-width:820px;margin:0 auto;padding:0 20px}
 .kaiguang-notice{padding:36px 40px}
@@ -573,6 +613,9 @@ footer{border-top:1px solid var(--line);background:var(--bg-0);padding:40px 20px
   .mobile-only{display:grid}
   .side-hall-container{grid-template-columns:1fr;gap:24px}
   .membership-plans{grid-template-columns:1fr;max-width:420px}
+  .plan-card.tier-1,.plan-card.tier-2,.plan-card.tier-3{margin-top:0;transform:none}
+  .plan-card.tier-2:hover{transform:translateY(-4px)}
+  .hero-cta-group{flex-direction:column}
   .pledge-list{grid-template-columns:1fr}
 }
 @media(max-width:600px){

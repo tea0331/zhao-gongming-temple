@@ -92,7 +92,10 @@
                     <span class="stat-label" data-i18n="hero.online">人在线祈福</span>
                 </div>
             </div>
-            <a href="#incense" class="btn-hero" data-i18n="hero.cta">进入庙宇 · 诚心祈福</a>
+            <div class="hero-cta-group">
+                <a href="#incense" class="btn-hero" data-i18n="hero.cta">进入庙宇 · 诚心祈福</a>
+                <a href="#membership" class="btn-hero-secondary">🏅 点亮长明灯</a>
+            </div>
         </div>
     </section>
 
@@ -370,7 +373,7 @@
             <p data-i18n="membership.subtitle">广积功德 · 福报自来</p>
         </div>
         <div class="membership-plans">
-            <div class="plan-card plan-free">
+            <div class="plan-card plan-free tier-1">
                 <div class="plan-icon">🙏</div>
                 <h3 data-i18n="membership.free.name">信众</h3>
                 <p class="plan-price" data-i18n="membership.free.price">免费</p>
@@ -381,7 +384,7 @@
                 </ul>
                 <button class="btn-secondary" data-i18n="membership.free.btn">注册成为信众</button>
             </div>
-            <div class="plan-card plan-monthly popular">
+            <div class="plan-card plan-monthly popular tier-2">
                 <div class="popular-badge" data-i18n="membership.popular">最受欢迎</div>
                 <div class="plan-icon">💰</div>
                 <h3 data-i18n="membership.monthly.name">福信</h3>
@@ -398,7 +401,7 @@
                 <!-- Lemon Squeezy 国际支付按钮（海外用户可见） -->
                 <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-blessed" class="lemonsqueezy-button btn-primary btn-payment-intl" style="display:none;">💳 Pay $4.99/mo</a>
             </div>
-            <div class="plan-card plan-vip">
+            <div class="plan-card plan-vip tier-3">
                 <div class="plan-icon">🐉</div>
                 <h3 data-i18n="membership.vip.name">虔信 VIP</h3>
                 <p class="plan-price">¥68<span data-i18n="membership.permonth">/月</span></p>
@@ -416,10 +419,16 @@
         </div>
         <div class="annual-plan">
             <div class="annual-card">
+                <div class="annual-crown">👑 至尊牌位 · 限量 108 席</div>
                 <span class="annual-badge" data-i18n="membership.annual.save">省¥228</span>
                 <h3 data-i18n="membership.annual.name">🐉 大功德主（年费）</h3>
                 <p class="annual-price">¥588/年 <span class="annual-usd">$99/year</span></p>
                 <p data-i18n="membership.annual.desc">全部虔信权益 + 生日专属祈福 + 签诗历史回溯 + 专属道长祝祷</p>
+                <div class="annual-perks">
+                    <span>✦ 专属道长祝祷</span>
+                    <span>✦ 签诗历史回溯</span>
+                    <span>✦ 功德榜题名</span>
+                </div>
                 <button class="btn-primary btn-lg" data-plan="grand-patron" data-i18n="membership.annual.btn">成为大功德主</button>
                 <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-annual" class="lemonsqueezy-button btn-primary btn-lg btn-payment-intl" style="display:none;">💳 Pay $99/year</a>
             </div>
