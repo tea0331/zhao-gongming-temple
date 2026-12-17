@@ -15,13 +15,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="正一龙虎玄坛真君财神赵公明 | God of Wealth Temple">
     <meta name="twitter:description" content="Light virtual incense, draw fortune sticks, and receive blessings from Zhao Gongming - the God of Wealth">
-    <link rel="stylesheet" href="assets/css/style.css?v=10">
-    <link rel="stylesheet" href="assets/css/kungfu-style.css?v=10">
-    <link rel="stylesheet" href="assets/css/kungfu-layout.css?v=10">
+    <link rel="stylesheet" href="assets/css/darkgold.css?v=1">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩️</text></svg>">
-    <!-- Google Fonts -->
+    <!-- Google Fonts：宋体（庄重）+ Cinzel（英文） -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Cinzel:wght@400;700&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=ZCOOL+KuaiLe&family=ZCOOL+ QingKe+HuangYou&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- 黑虎踏财路山水背景 -->
@@ -51,8 +50,8 @@
                 <a href="#incense" data-i18n="nav.incense">上香</a>
                 <a href="#divination" data-i18n="nav.divination">求签</a>
                 <a href="#iching" data-i18n="nav.iching">算卦</a>
-                    <a href="#tudi" data-i18n="nav.tudi" class="nav-hidden" data-requires-permission="tudi">土地殿</a>
-                    <a href="#mazu" data-i18n="nav.mazu" class="nav-hidden" data-requires-permission="mazu">天后宫</a>
+                    <a href="#tudi" data-i18n="nav.tudi" data-requires-permission="tudi">土地殿</a>
+                    <a href="#mazu" data-i18n="nav.mazu" data-requires-permission="mazu">天后宫</a>
                 <a href="#membership" data-i18n="nav.membership">功德</a>
                 <a href="#charity">🕊️ 善款</a>
             </div>
@@ -68,10 +67,9 @@
     <section id="temple" class="hero-section">
         <div class="smoke-bg"></div>
         <div class="hero-content">
-            <div class="temple-gate">
-                <div class="gate-pillar left"></div>
-                <div class="gate-roof"></div>
-                <div class="gate-pillar right"></div>
+            <div class="hero-deity">
+                <div class="hero-deity-halo"></div>
+                <img src="assets/img/zhao-gongming.jpg" alt="正一龙虎玄坛真君财神赵公明" class="hero-deity-img">
             </div>
             <h1 class="hero-title">
                 <span class="title-main">正一龙虎玄坛真君</span>
@@ -110,7 +108,7 @@
             </div>
             <div class="deity-image-container">
                 <!-- 赵公明神像 -->
-                <img id="deity-image" src="assets/img/zhao-gongming-clean.jpg" alt="正一龙虎玄坛真君财神赵公明" class="deity-image">
+                <img id="deity-image" src="assets/img/zhao-gongming.jpg" alt="正一龙虎玄坛真君财神赵公明" class="deity-image">
             </div>
             <div class="offering-table">
                 <div class="incense-burner" id="main-burner">
@@ -317,181 +315,7 @@
         </div>
         <div class="side-hall-container">
             <div class="hall-shrine">
-                <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="deity-svg">
-                    <defs>
-                        <radialGradient id="tudi-aura" cx="50%" cy="45%" r="50%">
-                            <stop offset="0%" stop-color="#7cb342" stop-opacity="0.25"/>
-                            <stop offset="60%" stop-color="#7cb342" stop-opacity="0.08"/>
-                            <stop offset="100%" stop-color="#7cb342" stop-opacity="0"/>
-                        </radialGradient>
-                        <linearGradient id="tudi-robe" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#558b2f"/>
-                            <stop offset="50%" stop-color="#4a7c3f"/>
-                            <stop offset="100%" stop-color="#2d5a27"/>
-                        </linearGradient>
-                        <linearGradient id="tumiu-robe" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#d32f2f"/>
-                            <stop offset="50%" stop-color="#c62828"/>
-                            <stop offset="100%" stop-color="#8e0000"/>
-                        </linearGradient>
-                        <linearGradient id="tudi-face" x1="0.3" y1="0" x2="0.7" y2="1">
-                            <stop offset="0%" stop-color="#f0d5a8"/>
-                            <stop offset="100%" stop-color="#dbb888"/>
-                        </linearGradient>
-                        <linearGradient id="tumiu-face" x1="0.3" y1="0" x2="0.7" y2="1">
-                            <stop offset="0%" stop-color="#fce4c8"/>
-                            <stop offset="100%" stop-color="#e8c8a0"/>
-                        </linearGradient>
-                        <filter id="tudi-glow">
-                            <feGaussianBlur stdDeviation="1.5" result="blur"/>
-                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                        </filter>
-                    </defs>
-                    <!-- 神光 -->
-                    <ellipse cx="150" cy="135" rx="140" ry="130" fill="url(#tudi-aura)">
-                        <animate attributeName="rx" values="140;146;140" dur="5s" repeatCount="indefinite"/>
-                    </ellipse>
-
-                    <!-- 供桌(两人之间) -->
-                    <g transform="translate(125, 220)">
-                        <rect x="0" y="0" width="50" height="30" fill="#8d6e2e" stroke="#b8860b" stroke-width="0.8" rx="2"/>
-                        <rect x="-5" y="-3" width="60" height="5" fill="#a0822e" stroke="#d4a843" stroke-width="0.5" rx="1"/>
-                        <!-- 香炉 -->
-                        <path d="M15,-3 L18,-15 L32,-15 L35,-3Z" fill="#b8860b" stroke="#d4a843" stroke-width="0.5"/>
-                        <ellipse cx="25" cy="-3" rx="10" ry="3" fill="#d4a843" fill-opacity="0.2"/>
-                        <!-- 香 -->
-                        <line x1="23" y1="-15" x2="22" y2="-28" stroke="#ff6b35" stroke-width="1.5"/>
-                        <line x1="25" y1="-15" x2="25" y2="-30" stroke="#ff6b35" stroke-width="1.5"/>
-                        <line x1="27" y1="-15" x2="28" y2="-27" stroke="#ff6b35" stroke-width="1.5"/>
-                        <!-- 烟 -->
-                        <circle cx="22" cy="-30" r="2" fill="rgba(200,200,200,0.2)">
-                            <animate attributeName="cy" values="-30;-45" dur="3s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0.3;0" dur="3s" repeatCount="indefinite"/>
-                        </circle>
-                        <!-- 供果 -->
-                        <circle cx="12" cy="-2" r="3" fill="#e53935"/>
-                        <circle cx="38" cy="-2" r="3" fill="#ff9800"/>
-                    </g>
-
-                    <!-- 土地公（左，升级版） -->
-                    <g transform="translate(25, 25)">
-                        <!-- 绿袍 -->
-                        <path d="M28,92 L16,250 L114,250 L102,92 Q65,82 28,92Z" fill="url(#tudi-robe)" stroke="#7cb342" stroke-width="0.8"/>
-                        <!-- 袍上「福」字 -->
-                        <text x="65" y="178" font-size="24" fill="#ffd54f" text-anchor="middle" font-weight="900" font-family="'Noto Serif SC',serif" filter="url(#tudi-glow)">福</text>
-                        <!-- 袍纹 -->
-                        <path d="M35,140 Q45,132 55,140 Q50,145 45,143 Q38,146 35,140Z" fill="#ffd54f" fill-opacity="0.1"/>
-                        <path d="M75,155 Q85,147 95,155 Q90,160 85,158 Q78,161 75,155Z" fill="#ffd54f" fill-opacity="0.1"/>
-                        <!-- 袍褶 -->
-                        <path d="M30,150 L22,200" stroke="#2d5a27" stroke-width="0.5" fill="none" opacity="0.4"/>
-                        <path d="M100,150 L108,200" stroke="#2d5a27" stroke-width="0.5" fill="none" opacity="0.4"/>
-                        <!-- 玉带 -->
-                        <rect x="28" y="128" width="74" height="5" fill="#ffd54f" fill-opacity="0.4" rx="1"/>
-
-                        <!-- 头 -->
-                        <circle cx="65" cy="66" r="30" fill="url(#tudi-face)" stroke="#d4a843" stroke-width="0.5"/>
-                        <!-- 员外帽(升级：加帽翅) -->
-                        <path d="M38,46 Q65,26 92,46 L87,54 Q65,42 43,54Z" fill="#2d5a27" stroke="#7cb342" stroke-width="1"/>
-                        <rect x="48" y="40" width="34" height="5" fill="#4a7c3f" rx="1"/>
-                        <!-- 帽翅(左右) -->
-                        <ellipse cx="30" cy="42" rx="10" ry="4" fill="#2d5a27" stroke="#7cb342" stroke-width="0.5" transform="rotate(-10,30,42)"/>
-                        <ellipse cx="100" cy="42" rx="10" ry="4" fill="#2d5a27" stroke="#7cb342" stroke-width="0.5" transform="rotate(10,100,42)"/>
-                        <!-- 帽上花 -->
-                        <circle cx="65" cy="37" r="3" fill="#ffd54f" stroke="#b8860b" stroke-width="0.5"/>
-
-                        <!-- 眼睛(慈祥微眯) -->
-                        <path d="M50,60 Q54,56 60,60" stroke="#3e2723" stroke-width="1.8" fill="none"/>
-                        <path d="M70,60 Q76,56 80,60" stroke="#3e2723" stroke-width="1.8" fill="none"/>
-                        <!-- 眼角皱纹(年长) -->
-                        <path d="M48,58 Q45,56 44,58" stroke="#c9a66b" stroke-width="0.5" fill="none"/>
-                        <path d="M82,58 Q85,56 86,58" stroke="#c9a66b" stroke-width="0.5" fill="none"/>
-                        <!-- 笑容 -->
-                        <path d="M53,74 Q65,83 77,74" stroke="#5d4037" stroke-width="1.5" fill="none"/>
-                        <!-- 法令纹 -->
-                        <path d="M48,68 Q46,72 48,76" stroke="#c9a66b" stroke-width="0.5" fill="none"/>
-                        <path d="M82,68 Q84,72 82,76" stroke="#c9a66b" stroke-width="0.5" fill="none"/>
-                        <!-- 白须(更丰满) -->
-                        <path d="M48,76 Q52,90 58,76" fill="#f5f5f5"/>
-                        <path d="M58,76 Q62,88 68,76" fill="#f0f0f0"/>
-                        <path d="M68,76 Q72,90 78,76" fill="#f5f5f5"/>
-                        <!-- 须尖 -->
-                        <path d="M52,88 Q50,94 52,98" stroke="#e8e8e8" stroke-width="0.6" fill="none"/>
-                        <path d="M72,88 Q74,94 72,98" stroke="#e8e8e8" stroke-width="0.6" fill="none"/>
-                        <!-- 拐杖(右手) -->
-                        <g transform="translate(100, 120)">
-                            <rect x="2" y="0" width="4" height="100" fill="#8d6e2e" stroke="#b8860b" stroke-width="0.5" rx="2"/>
-                            <path d="M0,0 Q4,-8 8,0" stroke="#8d6e2e" stroke-width="3" fill="none" stroke-linecap="round"/>
-                        </g>
-                        <!-- 元宝(左手，发光) -->
-                        <ellipse cx="25" cy="220" rx="14" ry="9" fill="#ffd54f" stroke="#d4a843" stroke-width="0.5" filter="url(#tudi-glow)">
-                            <animate attributeName="opacity" values="1;0.8;1" dur="2s" repeatCount="indefinite"/>
-                        </ellipse>
-                    </g>
-
-                    <!-- 土地母（右，升级版） -->
-                    <g transform="translate(158, 25)">
-                        <!-- 红袍 -->
-                        <path d="M28,92 L16,250 L114,250 L102,92 Q65,82 28,92Z" fill="url(#tumiu-robe)" stroke="#ef5350" stroke-width="0.8"/>
-                        <!-- 袍上「德」字 -->
-                        <text x="65" y="178" font-size="24" fill="#ffd54f" text-anchor="middle" font-weight="900" font-family="'Noto Serif SC',serif" filter="url(#tudi-glow)">德</text>
-                        <!-- 袍纹 -->
-                        <path d="M35,140 Q45,132 55,140 Q50,145 45,143 Q38,146 35,140Z" fill="#ffd54f" fill-opacity="0.1"/>
-                        <path d="M75,155 Q85,147 95,155 Q90,160 85,158 Q78,161 75,155Z" fill="#ffd54f" fill-opacity="0.1"/>
-                        <!-- 袍褶 -->
-                        <path d="M30,150 L22,200" stroke="#8e0000" stroke-width="0.5" fill="none" opacity="0.3"/>
-                        <path d="M100,150 L108,200" stroke="#8e0000" stroke-width="0.5" fill="none" opacity="0.3"/>
-                        <!-- 玉带 -->
-                        <rect x="28" y="128" width="74" height="5" fill="#ffd54f" fill-opacity="0.4" rx="1"/>
-
-                        <!-- 头 -->
-                        <circle cx="65" cy="66" r="30" fill="url(#tumiu-face)" stroke="#ef5350" stroke-width="0.5"/>
-                        <!-- 凤冠(升级：更多珠宝) -->
-                        <path d="M38,46 Q50,30 65,36 Q80,30 92,46 L87,52 Q65,40 43,52Z" fill="#c62828" stroke="#ffd54f" stroke-width="0.8"/>
-                        <rect x="48" y="40" width="34" height="5" fill="#d32f2f" rx="1"/>
-                        <!-- 冠上珠宝 -->
-                        <circle cx="65" cy="34" r="4" fill="#ffd54f" stroke="#b8860b" stroke-width="0.5"/>
-                        <circle cx="52" cy="38" r="2.5" fill="#4fc3f7" stroke="#b8860b" stroke-width="0.3"/>
-                        <circle cx="78" cy="38" r="2.5" fill="#4fc3f7" stroke="#b8860b" stroke-width="0.3"/>
-                        <circle cx="58" cy="36" r="1.5" fill="#ef5350"/>
-                        <circle cx="72" cy="36" r="1.5" fill="#ef5350"/>
-                        <!-- 发髻(更饱满) -->
-                        <ellipse cx="65" cy="47" rx="27" ry="10" fill="#3e2723"/>
-                        <ellipse cx="65" cy="43" rx="22" ry="6" fill="#4e342e"/>
-                        <!-- 发簪 -->
-                        <line x1="42" y1="45" x2="88" y2="45" stroke="#ffd54f" stroke-width="1"/>
-                        <circle cx="42" cy="45" r="2" fill="#ffd54f"/>
-                        <circle cx="88" cy="45" r="2" fill="#ffd54f"/>
-                        <!-- 垂珠 -->
-                        <line x1="45" y1="47" x2="44" y2="56" stroke="#ffd54f" stroke-width="0.5"/>
-                        <circle cx="44" cy="57" r="1.5" fill="#ffd54f"/>
-                        <line x1="85" y1="47" x2="86" y2="56" stroke="#ffd54f" stroke-width="0.5"/>
-                        <circle cx="86" cy="57" r="1.5" fill="#ffd54f"/>
-
-                        <!-- 眼睛(温润) -->
-                        <ellipse cx="53" cy="60" rx="4.5" ry="3.5" fill="#3e2723"/>
-                        <ellipse cx="77" cy="60" rx="4.5" ry="3.5" fill="#3e2723"/>
-                        <circle cx="54" cy="59" r="1" fill="#5d4037"/>
-                        <circle cx="78" cy="59" r="1" fill="#5d4037"/>
-                        <!-- 眉毛(细长) -->
-                        <path d="M47,56 Q53,53 60,55" stroke="#4e342e" stroke-width="1" fill="none"/>
-                        <path d="M70,55 Q77,53 83,56" stroke="#4e342e" stroke-width="1" fill="none"/>
-                        <!-- 笑容(温婉) -->
-                        <path d="M55,74 Q65,82 75,74" stroke="#8d6e63" stroke-width="1.3" fill="none"/>
-                        <!-- 腮红 -->
-                        <ellipse cx="48" cy="70" rx="5" ry="3" fill="#ef9a9a" opacity="0.3"/>
-                        <ellipse cx="82" cy="70" rx="5" ry="3" fill="#ef9a9a" opacity="0.3"/>
-
-                        <!-- 手持如意(升级) -->
-                        <g transform="translate(90, 145)">
-                            <rect x="5" y="15" width="3" height="50" fill="#8d6e2e" stroke="#b8860b" stroke-width="0.3" rx="1"/>
-                            <!-- 如意头 -->
-                            <path d="M0,0 Q6,-10 15,-5 Q20,0 15,8 Q10,12 5,10 Q0,8 0,0Z" fill="#ffd54f" stroke="#b8860b" stroke-width="0.5"/>
-                            <circle cx="8" cy="3" r="2.5" fill="#4fc3f7" stroke="#b8860b" stroke-width="0.3"/>
-                            <!-- 如意纹 -->
-                            <path d="M3,2 Q8,-1 13,2" stroke="#b8860b" stroke-width="0.3" fill="none"/>
-                        </g>
-                    </g>
-                </svg>
+                <img src="assets/img/zhao-tudi.jpg" alt="福德正神 土地公土地母" class="deity-image side-hall-img">
             </div>
             <div class="hall-info">
                 <h3>福德正神 · 土地公土地母</h3>
@@ -516,190 +340,7 @@
         </div>
         <div class="side-hall-container">
             <div class="hall-shrine">
-                <svg viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg" class="deity-svg">
-                    <defs>
-                        <radialGradient id="mazu-aura" cx="50%" cy="42%" r="50%">
-                            <stop offset="0%" stop-color="#42a5f5" stop-opacity="0.25"/>
-                            <stop offset="60%" stop-color="#42a5f5" stop-opacity="0.08"/>
-                            <stop offset="100%" stop-color="#42a5f5" stop-opacity="0"/>
-                        </radialGradient>
-                        <linearGradient id="mazu-robe" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#1976d2"/>
-                            <stop offset="30%" stop-color="#1565c0"/>
-                            <stop offset="70%" stop-color="#0d47a1"/>
-                            <stop offset="100%" stop-color="#0a3d91"/>
-                        </linearGradient>
-                        <linearGradient id="mazu-sash" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#ffe082"/>
-                            <stop offset="50%" stop-color="#ffd54f"/>
-                            <stop offset="100%" stop-color="#ffb300"/>
-                        </linearGradient>
-                        <linearGradient id="mazu-face" x1="0.3" y1="0" x2="0.7" y2="1">
-                            <stop offset="0%" stop-color="#fce4c8"/>
-                            <stop offset="100%" stop-color="#e8c8a0"/>
-                        </linearGradient>
-                        <filter id="mazu-glow">
-                            <feGaussianBlur stdDeviation="1.5" result="blur"/>
-                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                        </filter>
-                    </defs>
-
-                    <!-- 海浪(多层) -->
-                    <path d="M0,275 Q25,265 50,275 Q75,285 100,275 Q125,265 150,275 Q175,285 200,275 Q225,265 260,275 L260,320 L0,320Z" fill="#0d47a1" fill-opacity="0.4">
-                        <animate attributeName="d" values="M0,275 Q25,265 50,275 Q75,285 100,275 Q125,265 150,275 Q175,285 200,275 Q225,265 260,275 L260,320 L0,320Z;M0,275 Q25,285 50,275 Q75,265 100,275 Q125,285 150,275 Q175,265 200,275 Q225,285 260,275 L260,320 L0,320Z;M0,275 Q25,265 50,275 Q75,285 100,275 Q125,265 150,275 Q175,285 200,275 Q225,265 260,275 L260,320 L0,320Z" dur="4s" repeatCount="indefinite"/>
-                    </path>
-                    <path d="M0,282 Q30,275 60,282 Q90,290 120,282 Q150,275 180,282 Q210,290 260,282 L260,320 L0,320Z" fill="#1565c0" fill-opacity="0.3">
-                        <animate attributeName="d" values="M0,282 Q30,275 60,282 Q90,290 120,282 Q150,275 180,282 Q210,290 260,282 L260,320 L0,320Z;M0,282 Q30,290 60,282 Q90,275 120,282 Q150,290 180,282 Q210,275 260,282 L260,320 L0,320Z;M0,282 Q30,275 60,282 Q90,290 120,282 Q150,275 180,282 Q210,290 260,282 L260,320 L0,320Z" dur="5s" repeatCount="indefinite"/>
-                    </path>
-                    <!-- 浪花 -->
-                    <circle cx="30" cy="278" r="2" fill="#42a5f5" opacity="0.5">
-                        <animate attributeName="cy" values="278;273;278" dur="3s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="130" cy="275" r="2.5" fill="#42a5f5" opacity="0.4">
-                        <animate attributeName="cy" values="275;270;275" dur="3.5s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="220" cy="278" r="2" fill="#42a5f5" opacity="0.5">
-                        <animate attributeName="cy" values="278;273;278" dur="2.8s" repeatCount="indefinite"/>
-                    </circle>
-
-                    <!-- 飞鸟剪影 -->
-                    <path d="M20,40 Q25,35 30,38 Q35,35 40,40" stroke="#1a1a2e" stroke-width="1" fill="none" opacity="0.3"/>
-                    <path d="M200,55 Q204,51 208,54 Q212,51 216,55" stroke="#1a1a2e" stroke-width="0.8" fill="none" opacity="0.25"/>
-
-                    <!-- 神光 -->
-                    <ellipse cx="130" cy="125" rx="120" ry="135" fill="url(#mazu-aura)">
-                        <animate attributeName="ry" values="135;142;135" dur="5s" repeatCount="indefinite"/>
-                    </ellipse>
-
-                    <!-- 千里眼(左简化) -->
-                    <g transform="translate(15, 155)">
-                        <rect x="5" y="0" width="25" height="50" fill="#37474f" stroke="#546e7a" stroke-width="0.5" rx="3"/>
-                        <circle cx="17" cy="8" r="7" fill="#5d4037" stroke="#795548" stroke-width="0.5"/>
-                        <!-- 大眼(千里眼特征) -->
-                        <ellipse cx="17" cy="8" rx="4" ry="3.5" fill="#ffd54f"/>
-                        <circle cx="17" cy="8" r="2" fill="#1a1a2e"/>
-                        <!-- 手举望远 -->
-                        <path d="M25,15 Q32,10 35,5" stroke="#5d4037" stroke-width="2" fill="none"/>
-                        <circle cx="36" cy="4" r="3" fill="#795548" stroke="#5d4037" stroke-width="0.5"/>
-                    </g>
-
-                    <!-- 顺风耳(右简化) -->
-                    <g transform="translate(218, 155)">
-                        <rect x="5" y="0" width="25" height="50" fill="#37474f" stroke="#546e7a" stroke-width="0.5" rx="3"/>
-                        <circle cx="17" cy="8" r="7" fill="#5d4037" stroke="#795548" stroke-width="0.5"/>
-                        <!-- 大耳(顺风耳特征) -->
-                        <ellipse cx="10" cy="8" rx="3" ry="5" fill="#8d6e63"/>
-                        <ellipse cx="17" cy="8" rx="3" ry="2.5" fill="#3e2723"/>
-                        <circle cx="17" cy="8" r="1.5" fill="#1a1a2e"/>
-                        <!-- 手举耳 -->
-                        <path d="M5,15 Q-2,10 -5,5" stroke="#5d4037" stroke-width="2" fill="none"/>
-                    </g>
-
-                    <!-- 袍 -->
-                    <path d="M78,112 L60,260 L200,260 L182,112 Q130,100 78,112Z" fill="url(#mazu-robe)" stroke="#42a5f5" stroke-width="1"/>
-                    <!-- 袍上海浪纹暗花 -->
-                    <path d="M90,160 Q100,155 110,160 Q115,155 125,160" stroke="#42a5f5" stroke-width="0.6" fill="none" opacity="0.2"/>
-                    <path d="M135,165 Q145,160 155,165 Q160,160 170,165" stroke="#42a5f5" stroke-width="0.6" fill="none" opacity="0.2"/>
-                    <path d="M100,200 Q110,195 120,200 Q125,195 135,200" stroke="#42a5f5" stroke-width="0.6" fill="none" opacity="0.2"/>
-                    <path d="M140,210 Q150,205 160,210" stroke="#42a5f5" stroke-width="0.6" fill="none" opacity="0.2"/>
-                    <!-- 袍上「聖」字 -->
-                    <text x="130" y="198" font-size="34" fill="#ffd54f" text-anchor="middle" font-weight="900" font-family="'Noto Serif SC',serif" filter="url(#mazu-glow)">聖</text>
-                    <!-- 腰带 -->
-                    <rect x="75" y="132" width="110" height="6" fill="url(#mazu-sash)" rx="1"/>
-                    <ellipse cx="130" cy="135" rx="6" ry="4" fill="#ffd54f" stroke="#b8860b" stroke-width="0.5"/>
-                    <!-- 云纹 -->
-                    <path d="M92,145 Q102,138 112,148 Q107,153 102,151 Q95,155 92,145Z" fill="#ffd54f" fill-opacity="0.12"/>
-                    <path d="M148,155 Q158,148 168,158 Q163,163 158,161 Q151,165 148,155Z" fill="#ffd54f" fill-opacity="0.12"/>
-                    <!-- 袍褶 -->
-                    <path d="M82,150 L68,220" stroke="#0a3d91" stroke-width="0.5" fill="none" opacity="0.3"/>
-                    <path d="M178,150 L192,220" stroke="#0a3d91" stroke-width="0.5" fill="none" opacity="0.3"/>
-                    <!-- 飘带(袖口) -->
-                    <path d="M78,140 Q55,160 50,180 Q48,175 55,160 Q60,145 75,135" fill="#1e88e5" fill-opacity="0.4" stroke="#42a5f5" stroke-width="0.3"/>
-                    <path d="M182,140 Q205,160 210,180 Q212,175 205,160 Q200,145 185,135" fill="#1e88e5" fill-opacity="0.4" stroke="#42a5f5" stroke-width="0.3"/>
-
-                    <!-- 头 (升级版) -->
-                    <ellipse cx="130" cy="72" rx="32" ry="38" fill="url(#mazu-face)" stroke="#d4a843" stroke-width="0.5"/>
-                    <!-- 白毫相(额头) -->
-                    <circle cx="130" cy="52" r="3" fill="#ffd54f" stroke="#b8860b" stroke-width="0.5" filter="url(#mazu-glow)">
-                        <animate attributeName="r" values="3;3.5;3" dur="3s" repeatCount="indefinite"/>
-                    </circle>
-                    <!-- 冠冕(升级：垂珠+珠宝) -->
-                    <path d="M92,50 Q108,30 130,36 Q152,30 168,50 L163,56 Q130,44 97,56Z" fill="#ffd54f" stroke="#d4a843" stroke-width="1"/>
-                    <rect x="103" y="46" width="54" height="6" fill="#ffb300" rx="1"/>
-                    <!-- 冠上珠宝 -->
-                    <circle cx="130" cy="33" r="5.5" fill="#ef5350" stroke="#ffd54f" stroke-width="0.8" filter="url(#mazu-glow)">
-                        <animate attributeName="r" values="5.5;6.2;5.5" dur="2s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="129" cy="32" r="1.8" fill="#ff8a80" opacity="0.5"/>
-                    <circle cx="115" cy="38" r="2.5" fill="#4fc3f7" stroke="#b8860b" stroke-width="0.3"/>
-                    <circle cx="145" cy="38" r="2.5" fill="#4fc3f7" stroke="#b8860b" stroke-width="0.3"/>
-                    <!-- 垂珠(左右) -->
-                    <line x1="98" y1="52" x2="96" y2="68" stroke="#ffd54f" stroke-width="0.6"/>
-                    <circle cx="96" cy="70" r="2" fill="#ffd54f"/>
-                    <line x1="96" y1="72" x2="95" y2="80" stroke="#ffd54f" stroke-width="0.4"/>
-                    <circle cx="95" cy="82" r="1.5" fill="#ffd54f"/>
-                    <line x1="162" y1="52" x2="164" y2="68" stroke="#ffd54f" stroke-width="0.6"/>
-                    <circle cx="164" cy="70" r="2" fill="#ffd54f"/>
-                    <line x1="164" y1="72" x2="165" y2="80" stroke="#ffd54f" stroke-width="0.4"/>
-                    <circle cx="165" cy="82" r="1.5" fill="#ffd54f"/>
-                    <!-- 发髻(更饱满) -->
-                    <ellipse cx="130" cy="48" rx="30" ry="10" fill="#3e2723"/>
-                    <ellipse cx="130" cy="44" rx="24" ry="6" fill="#4e342e"/>
-                    <!-- 珠花 -->
-                    <circle cx="108" cy="46" r="2" fill="#ef5350"/>
-                    <circle cx="152" cy="46" r="2" fill="#ef5350"/>
-
-                    <!-- 眼睛(慈悲) -->
-                    <ellipse cx="118" cy="67" rx="5.5" ry="4" fill="#3e2723"/>
-                    <ellipse cx="142" cy="67" rx="5.5" ry="4" fill="#3e2723"/>
-                    <circle cx="119" cy="66" r="2" fill="#5d4037"/>
-                    <circle cx="143" cy="66" r="2" fill="#5d4037"/>
-                    <!-- 眼白高光 -->
-                    <circle cx="117" cy="65" r="1" fill="#8d6e63" opacity="0.5"/>
-                    <circle cx="141" cy="65" r="1" fill="#8d6e63" opacity="0.5"/>
-                    <!-- 眉毛(细长) -->
-                    <path d="M110,61 Q115,58 124,60" stroke="#4e342e" stroke-width="1.2" fill="none"/>
-                    <path d="M136,60 Q145,58 150,61" stroke="#4e342e" stroke-width="1.2" fill="none"/>
-                    <!-- 鼻子 -->
-                    <path d="M127,74 L130,80 L133,74" stroke="#c9a66b" stroke-width="0.8" fill="none"/>
-                    <!-- 慈悲笑容 -->
-                    <path d="M118,85 Q130,92 142,85" stroke="#8d6e63" stroke-width="1.2" fill="none"/>
-                    <!-- 腮红 -->
-                    <ellipse cx="112" cy="78" rx="5" ry="3" fill="#ef9a9a" opacity="0.25"/>
-                    <ellipse cx="148" cy="78" rx="5" ry="3" fill="#ef9a9a" opacity="0.25"/>
-
-                    <!-- 右手持玉圭(升级) -->
-                    <g transform="translate(175, 135)">
-                        <rect x="5" y="5" width="8" height="55" fill="#e8e8e8" stroke="#d4a843" stroke-width="0.5" rx="2"/>
-                        <rect x="3" y="0" width="12" height="8" fill="#ffd54f" stroke="#d4a843" stroke-width="0.5" rx="1"/>
-                        <!-- 圭上纹 -->
-                        <line x1="7" y1="15" x2="11" y2="15" stroke="#d4a843" stroke-width="0.3"/>
-                        <line x1="7" y1="25" x2="11" y2="25" stroke="#d4a843" stroke-width="0.3"/>
-                        <line x1="7" y1="35" x2="11" y2="35" stroke="#d4a843" stroke-width="0.3"/>
-                    </g>
-
-                    <!-- 左手净瓶(升级：莲纹+柳枝) -->
-                    <g transform="translate(35, 148)">
-                        <!-- 瓶身 -->
-                        <path d="M8,0 L14,0 L18,35 L4,35Z" fill="#42a5f5" stroke="#1e88e5" stroke-width="0.8"/>
-                        <ellipse cx="11" cy="35" rx="9" ry="3.5" fill="#1e88e5"/>
-                        <!-- 瓶口 -->
-                        <rect x="6" y="-3" width="10" height="4" fill="#1e88e5" stroke="#1565c0" stroke-width="0.5" rx="1"/>
-                        <!-- 莲纹 -->
-                        <path d="M8,12 Q11,8 14,12" stroke="#ffd54f" stroke-width="0.5" fill="none"/>
-                        <path d="M7,18 Q11,14 15,18" stroke="#ffd54f" stroke-width="0.5" fill="none"/>
-                        <path d="M8,24 Q11,20 14,24" stroke="#ffd54f" stroke-width="0.5" fill="none"/>
-                        <!-- 柳枝(更细腻) -->
-                        <path d="M11,-3 Q6,-20 0,-18" stroke="#4caf50" stroke-width="1" fill="none"/>
-                        <path d="M11,-3 Q14,-22 22,-18" stroke="#4caf50" stroke-width="1" fill="none"/>
-                        <path d="M11,-3 Q8,-25 5,-28" stroke="#66bb6a" stroke-width="0.8" fill="none"/>
-                        <!-- 柳叶 -->
-                        <ellipse cx="-1" cy="-18" rx="3" ry="1.2" fill="#66bb6a" transform="rotate(-30,-1,-18)"/>
-                        <ellipse cx="23" cy="-18" rx="3" ry="1.2" fill="#66bb6a" transform="rotate(25,23,-18)"/>
-                        <ellipse cx="4" cy="-28" rx="2.5" ry="1" fill="#81c784" transform="rotate(-15,4,-28)"/>
-                        <ellipse cx="10" cy="-26" rx="2" ry="0.8" fill="#81c784" transform="rotate(10,10,-26)"/>
-                    </g>
-                </svg>
+                <img src="assets/img/zhao-mazu.jpg" alt="天上圣母 妈祖娘娘" class="deity-image side-hall-img">
             </div>
             <div class="hall-info">
                 <h3>天上圣母 · 妈祖</h3>
@@ -795,8 +436,8 @@
                     <p>已恭请：</p>
                     <ul>
                         <li>🏯 <strong>正殿</strong>：正一龙虎玄坛真君财神赵公明 ✅ 已开光入位</li>
-                        <li>🏠 <strong>偏殿</strong>：福德正神土地公 · 土地母 <span class="pending-tag">🔒 待请示</span></li>
-                        <li>🌊 <strong>偏殿</strong>：天上圣母妈祖 <span class="pending-tag">🔒 待赴湄洲岛请示</span></li>
+                        <li>🏠 <strong>偏殿</strong>：福德正神土地公 · 土地母 <span class="approved-tag">✅ 已允准开放</span></li>
+                        <li>🌊 <strong>偏殿</strong>：天上圣母妈祖 <span class="approved-tag">✅ 已允准开放</span></li>
                     </ul>
                     <p>开光吉日择定依据老黄历，四月初一宜开光、祈福、祭祀，为大吉之日。</p>
                     <p>法会当日已圆满举行：</p>
