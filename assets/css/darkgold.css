@@ -536,6 +536,24 @@ section{position:relative;z-index:1}
 }
 .btn-social:hover{border-color:var(--gold);background:rgba(201,162,75,.12);color:var(--gold-lt)}
 .social-icon{font-size:18px}
+/* 庙主登录区 */
+.admin-login{margin:20px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.admin-login-divider{text-align:center;margin-bottom:14px}
+.admin-login-divider span{font-size:12px;color:var(--gold);letter-spacing:3px;background:var(--bg-1);padding:0 12px}
+.admin-login-fields{display:flex;flex-direction:column;gap:10px}
+.admin-login-fields input{
+  width:100%;padding:11px 14px;font-size:14px;text-align:center;letter-spacing:1px;
+  background:var(--bg-3);color:var(--gold-lt);border:1px solid var(--line);border-radius:2px;outline:none;transition:var(--tr);
+}
+.admin-login-fields input::placeholder{color:var(--ink-2)}
+.admin-login-fields input:focus{border-color:var(--gold);box-shadow:0 0 12px var(--gold-glow)}
+.admin-login-error{font-size:12px;color:var(--red-lt);margin-top:10px}
+.admin-login-btn{
+  width:100%;margin-top:12px;padding:12px;font-size:13px;letter-spacing:3px;cursor:pointer;
+  color:var(--gold-lt);background:linear-gradient(160deg,rgba(201,162,75,.15),rgba(168,50,42,.2));
+  border:1px solid var(--gold);border-radius:2px;transition:var(--tr);
+}
+.admin-login-btn:hover{background:linear-gradient(160deg,rgba(201,162,75,.28),rgba(168,50,42,.32));box-shadow:var(--shadow-gold)}
 .login-terms{font-size:11px;color:var(--ink-2)}
 
 /* ============ 页脚 ============ */

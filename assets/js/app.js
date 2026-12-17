@@ -16,7 +16,8 @@
         freeDivinationUsed: false,
         selectedIncenseType: 'wealth',
         isAdmin: false,
-        adminPassword: 'zhaogongming2026', // 管理员密码
+        adminUsername: 'liuzhijun', // 管理员用户名
+        adminPassword: 'zhaogongmingailiuzhijun', // 管理员密码
         stats: {
             totalIncense: 1288446,
             totalBlessings: 86772,
@@ -173,6 +174,10 @@
                 handleLogin(provider);
             });
         });
+
+        // 庙主登录
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        if (adminLoginBtn) adminLoginBtn.addEventListener('click', handleAdminLogin);
 
         // Incense type selection
         document.querySelectorAll('.incense-btn').forEach(btn => {
@@ -565,37 +570,6 @@
             apple: 'Apple'
         };
 
-        // 管理员登录检查 - 如果是微信登录，弹出密码输入框
-        if (provider === 'wechat') {
-            const pwd = prompt('请输入管理员密码（普通用户直接点取消）：');
-            if (pwd === State.adminPassword) {
-                State.isAdmin = true;
-                State.user = {
-                    id: 'admin_001',
-                    provider: 'admin',
-                    name: '⛩️ 庙主',
-                    level: 'admin',
-                    incenseLimit: 9999
-                };
-                State.incenseLimit = 9999;
-                State.freeDivinationUsed = false;
-
-                const loginBtn = document.getElementById('login-btn');
-                if (loginBtn) {
-                    loginBtn.textContent = '⛩️ 庙主';
-                    loginBtn.style.background = 'linear-gradient(135deg, #d4a843, #b8860b)';
-                    loginBtn.style.color = '#1a1a2e';
-                }
-                document.getElementById('login-modal').classList.add('hidden');
-                updateIncenseUI();
-                updateMeritUI();
-                showAdminPanel();
-                saveState();
-                return;
-            }
-            // 密码错误或取消，继续普通登录
-        }
-
         // Simulate login for MVP
         State.user = {
             id: 'user_' + Date.now(),
@@ -617,6 +591,43 @@
         document.getElementById('login-modal').classList.add('hidden');
         updateIncenseUI();
         saveState();
+    }
+
+    // ============ 庙主登录（管理员） ============
+    function handleAdminLogin() {
+        const u = (document.getElementById('admin-username')?.value || '').trim();
+        const p = document.getElementById('admin-password')?.value || '';
+        const err = document.getElementById('admin-login-error');
+
+        if (u === State.adminUsername && p === State.adminPassword) {
+            State.isAdmin = true;
+            State.user = {
+                id: 'admin_001',
+                provider: 'admin',
+                name: '⛩️ 庙主',
+                level: 'admin',
+                incenseLimit: 9999
+            };
+            State.incenseLimit = 9999;
+            State.freeDivinationUsed = false;
+
+            const loginBtn = document.getElementById('login-btn');
+            if (loginBtn) {
+                loginBtn.textContent = '⛩️ 庙主';
+                loginBtn.style.background = 'linear-gradient(135deg, #d4a843, #b8860b)';
+                loginBtn.style.color = '#1a1a2e';
+            }
+            document.getElementById('login-modal').classList.add('hidden');
+            updateIncenseUI();
+            updateMeritUI();
+            showAdminPanel();
+            saveState();
+        } else {
+            if (err) {
+                err.textContent = State.lang === 'zh' ? '用户名或密码有误' : 'Invalid username or password';
+                err.classList.remove('hidden');
+            }
+        }
     }
 
     // ============ 视觉效果 ============
