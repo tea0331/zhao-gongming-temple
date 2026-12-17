@@ -366,17 +366,24 @@
     }
 
     function createIncenseParticles() {
-        const emojis = ['✨', '🌟', '💫', '⭐', '🏮'];
-        for (let i = 0; i < 8; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-            particle.style.left = (30 + Math.random() * 40) + 'vw';
-            particle.style.top = (40 + Math.random() * 20) + 'vh';
-            particle.style.fontSize = (1 + Math.random()) + 'rem';
-            particle.style.animationDelay = (Math.random() * 0.5) + 's';
-            document.body.appendChild(particle);
-            setTimeout(() => particle.remove(), 2000);
+        // 从香炉位置升起金色香火光点（暗金仪式感，替代emoji）
+        const burner = document.getElementById('main-burner');
+        const rect = burner ? burner.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0 };
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top;
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'ember-particle';
+            const size = 2 + Math.random() * 4;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = (originX + (Math.random() - 0.5) * 60) + 'px';
+            p.style.top = (originY + Math.random() * 10) + 'px';
+            p.style.animationDelay = (Math.random() * 0.6) + 's';
+            p.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 3600);
         }
     }
 
@@ -464,8 +471,14 @@
         const adviceEl = document.getElementById('stick-advice');
         if (adviceEl) adviceEl.textContent = State.lang === 'zh' ? stick.advice.zh : stick.advice.en;
 
-        // Show result
+        // Show result with scroll-unfolding animation
         result.classList.remove('hidden');
+        const card = result.querySelector('.result-card');
+        if (card) {
+            card.classList.remove('scroll-reveal');
+            void card.offsetWidth; // 触发重排以重播动画
+            card.classList.add('scroll-reveal');
+        }
         result.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 

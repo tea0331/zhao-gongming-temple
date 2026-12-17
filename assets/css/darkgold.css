@@ -242,11 +242,15 @@ section{position:relative;z-index:1}
 .deity-image-container::before{
   content:'';position:absolute;inset:-18px;border-radius:50%;
   background:radial-gradient(circle,var(--gold-glow),transparent 70%);
+  animation:haloBreath 4s ease-in-out infinite;
 }
+@keyframes haloBreath{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes deityFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .deity-image{
   position:relative;width:300px;max-width:80vw;border-radius:8px;
   border:1px solid var(--line-strong);
   box-shadow:0 12px 50px rgba(0,0,0,.7),0 0 40px var(--gold-glow);
+  animation:deityFloat 6s ease-in-out infinite;
 }
 .deity-title{font-size:17px;color:var(--gold-lt);letter-spacing:4px;margin-top:22px;font-weight:700}
 .deity-subtitle{font-family:var(--font-en);font-size:11px;color:var(--ink-2);letter-spacing:2px;margin-top:6px}
@@ -257,6 +261,13 @@ section{position:relative;z-index:1}
   border:1px solid var(--line-strong);border-radius:4px 4px 20px 20px;
   box-shadow:inset 0 4px 12px rgba(0,0,0,.6),0 0 20px var(--gold-glow);
 }
+.incense-burner::after{
+  content:'';position:absolute;top:-46px;left:50%;transform:translateX(-50%);
+  width:60px;height:50px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at bottom,var(--gold-glow),transparent 70%);
+  filter:blur(6px);animation:burnerGlow 3s ease-in-out infinite;
+}
+@keyframes burnerGlow{0%,100%{opacity:.4;transform:translateX(-50%) scaleY(.9)}50%{opacity:.85;transform:translateX(-50%) scaleY(1.15) translateY(-6px)}}
 .burner-base{position:absolute;bottom:-6px;left:-6px;right:-6px;height:10px;background:var(--gold-dk);border-radius:2px}
 .incense-sticks{position:absolute;top:-30px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:6px;height:40px}
 .incense-stick{
@@ -312,7 +323,13 @@ section{position:relative;z-index:1}
   border-color:var(--gold-lt);background:linear-gradient(160deg,rgba(201,162,75,.2),rgba(168,50,42,.12));
   box-shadow:var(--shadow-gold),inset 0 0 16px var(--gold-glow);color:var(--gold-lt);
 }
-.incense-icon{font-size:26px;filter:sepia(.6) saturate(1.5)}
+.incense-svg{
+  width:30px;height:30px;color:var(--gold);
+  filter:drop-shadow(0 0 6px var(--gold-glow));transition:var(--tr);
+}
+.incense-btn:hover .incense-svg,.incense-btn.selected .incense-svg{
+  color:var(--gold-lt);filter:drop-shadow(0 0 10px var(--gold));
+}
 .incense-name{font-size:13px;letter-spacing:2px}
 .incense-note,.divination-note,.iching-note,.hall-note,.charity-note,.kaiguang-note{font-size:11px;color:var(--ink-2);margin-top:16px;letter-spacing:1px}
 
@@ -336,6 +353,19 @@ section{position:relative;z-index:1}
 .anim-blessing{position:relative;margin-top:20px;font-size:22px;color:var(--gold-lt);letter-spacing:6px;text-shadow:0 0 20px var(--gold-glow)}
 .particle{position:fixed;pointer-events:none;animation:float-up 2.5s ease-out forwards}
 @keyframes float-up{to{transform:translateY(-120px);opacity:0}}
+/* 金色香火余烬：从香炉升起、摇曳、淡出 */
+.ember-particle{
+  position:fixed;pointer-events:none;z-index:210;border-radius:50%;
+  background:radial-gradient(circle,#ffe9a8 0%,var(--gold-lt) 40%,rgba(201,162,75,.2) 100%);
+  box-shadow:0 0 8px var(--gold-lt),0 0 16px var(--gold-glow);
+  animation:ember-rise 2.4s ease-out forwards;
+}
+@keyframes ember-rise{
+  0%{opacity:0;transform:translate(0,0) scale(.6)}
+  15%{opacity:1}
+  60%{opacity:.8;transform:translate(calc((-1 + 2*var(--drift,0.5))*30px),-110px) scale(1)}
+  100%{opacity:0;transform:translate(calc((-1 + 2*var(--drift,0.5))*60px),-220px) scale(.3)}
+}
 
 /* ============ 求签区 ============ */
 .divination-panel{max-width:560px;margin:0 auto;padding:36px 32px;text-align:center}
@@ -368,6 +398,21 @@ section{position:relative;z-index:1}
 
 /* 签诗/卦象结果卡 */
 .stick-result,.hexagram-result{max-width:620px;margin:30px auto 0}
+/* 经卷展开：卡面自上而下展开，签诗逐行浮现 */
+.result-card.scroll-reveal{transform-origin:top center;animation:scrollUnfurl .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes scrollUnfurl{
+  0%{opacity:0;transform:scaleY(.05) translateY(-16px);filter:brightness(1.8)}
+  60%{opacity:1;transform:scaleY(1.02) translateY(0);filter:brightness(1.25)}
+  100%{opacity:1;transform:scaleY(1) translateY(0);filter:brightness(1)}
+}
+.scroll-reveal .result-header{animation:fadeSlide .5s ease-out .5s both}
+.scroll-reveal .poem-line{animation:fadeSlide .5s ease-out both}
+.scroll-reveal .poem-line:nth-child(1){animation-delay:.55s}
+.scroll-reveal .poem-line:nth-child(2){animation-delay:.68s}
+.scroll-reveal .poem-line:nth-child(3){animation-delay:.81s}
+.scroll-reveal .poem-line:nth-child(4){animation-delay:.94s}
+.scroll-reveal .result-interpretation,.scroll-reveal .result-advice{animation:fadeSlide .5s ease-out 1.1s both}
+@keyframes fadeSlide{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
 .result-card{padding:30px 32px}
 .result-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .stick-number,.hex-number{font-family:var(--font-en);font-size:22px;color:var(--gold-lt)}
