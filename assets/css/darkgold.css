@@ -231,6 +231,29 @@ section{position:relative;z-index:1}
   font-variant-numeric:tabular-nums;text-shadow:0 0 14px var(--gold-glow);
 }
 .stat-label{font-size:11px;color:var(--ink-2);letter-spacing:3px}
+/* P2 数字可信度：实时呼吸点 + 更新戳 + 合规淡标注 */
+.live-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#5ad48a;box-shadow:0 0 0 0 rgba(90,212,138,.6);
+  margin-right:6px;vertical-align:middle;
+  animation:livePulse 2s infinite;
+}
+@keyframes livePulse{
+  0%{box-shadow:0 0 0 0 rgba(90,212,138,.55)}
+  70%{box-shadow:0 0 0 7px rgba(90,212,138,0)}
+  100%{box-shadow:0 0 0 0 rgba(90,212,138,0)}
+}
+.stats-live-row{
+  display:flex;justify-content:center;align-items:center;gap:18px;
+  font-size:10px;color:var(--ink-2);letter-spacing:1px;
+  margin:-14px auto 4px;max-width:560px;
+}
+.stats-updated{font-variant-numeric:tabular-nums}
+.stats-updated #stats-time{color:var(--gold);opacity:.7}
+.stats-disclaimer{
+  text-align:center;font-size:10px;color:var(--ink-2);opacity:.45;
+  letter-spacing:.5px;margin:2px auto 6px;max-width:560px;line-height:1.5;
+}
 .btn-hero{margin-top:6px;padding:15px 46px;font-size:15px}
 
 /* ============ 神像供奉区 ============ */
@@ -674,6 +697,8 @@ footer{border-top:1px solid var(--line);background:var(--bg-0);padding:40px 20px
   .hero-stats{gap:0}
   .stat-num{font-size:18px}
   .stat-label{font-size:9px;letter-spacing:1px}
+  .stats-live-row{gap:10px;font-size:9px;margin:-10px 14px 4px}
+  .stats-disclaimer{font-size:9px;padding:0 14px}
   .btn-hero{padding:13px 30px;font-size:13px;letter-spacing:2px}
   .section-header h2{font-size:23px;letter-spacing:3px}
   .incense-types{grid-template-columns:repeat(2,1fr)}

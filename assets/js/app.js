@@ -25,13 +25,85 @@
         }
     };
 
+    // ============ P2 数字可信度 ============
+    // 数据以「锚点基数 + 时间自然增长 + 本地上香贡献」计算，刷新连续、经得起推敲。
+    const STATS_KEY = 'temple-stats-v2';
+    const STATS_ANCHOR = {
+        incense: 1288446,
+        blessings: 86772,
+        ts: Date.UTC(2026, 11, 18, 0, 0, 0) // 部署锚点：2026-12-18 00:00 UTC
+    };
+    const INCENSE_RATE = 1 / 8;   // 平均每 8 秒 +1 炷
+    const BLESSING_RATE = 1 / 22; // 平均每 22 秒 +1 人受福
+    let statsMeta = null;
+
+    function loadStatsMeta() {
+        let localOffering = 0;
+        try {
+            const s = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+            localOffering = s.localOffering || 0;
+        } catch (e) {}
+        return { localOffering: localOffering };
+    }
+
+    function saveStatsMeta() {
+        try { localStorage.setItem(STATS_KEY, JSON.stringify(statsMeta)); } catch (e) {}
+    }
+
+    function calcOnlineCount() {
+        const h = new Date().getHours();
+        let base; // 时段基线：深夜低、白天高、晚间Peak
+        if (h < 6) base = 90;
+        else if (h < 9) base = 180;
+        else if (h < 12) base = 320;
+        else if (h < 14) base = 300;
+        else if (h < 18) base = 360;
+        else if (h < 22) base = 450;
+        else base = 240;
+        const jitter = Math.floor(Math.random() * 41) - 20;
+        return Math.max(40, base + jitter);
+    }
+
+    function calcStats() {
+        const elapsed = Math.max(0, (Date.now() - STATS_ANCHOR.ts) / 1000);
+        State.stats.totalIncense = STATS_ANCHOR.incense
+            + Math.floor(elapsed * INCENSE_RATE)
+            + (statsMeta ? statsMeta.localOffering : 0);
+        State.stats.totalBlessings = STATS_ANCHOR.blessings
+            + Math.floor(elapsed * BLESSING_RATE);
+        State.stats.onlineCount = calcOnlineCount();
+    }
+
+    function renderStats() {
+        const ti = document.getElementById('total-incense');
+        const tb = document.getElementById('total-blessings');
+        const oc = document.getElementById('online-count');
+        if (ti) ti.textContent = State.stats.totalIncense.toLocaleString();
+        if (tb) tb.textContent = State.stats.totalBlessings.toLocaleString();
+        if (oc) oc.textContent = State.stats.onlineCount.toLocaleString();
+        const st = document.getElementById('stats-time');
+        if (st) st.textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    }
+
+    // 用户每次上香：本地贡献 +1，实时写回并刷新显示
+    function bumpIncense() {
+        if (!statsMeta) statsMeta = loadStatsMeta();
+        statsMeta.localOffering = (statsMeta.localOffering || 0) + 1;
+        saveStatsMeta();
+        calcStats();
+        renderStats();
+    }
+
     // ============ 初始化 ============
     function init() {
         loadState();
+        statsMeta = loadStatsMeta();
         detectRegion();
         initUI();
         initEvents();
         initIncenseDisplay();
+        calcStats();
+        renderStats();
         animateStats();
         createSmokeParticles();
 
@@ -309,6 +381,7 @@
             updateIncenseUI();
             updateMeritUI();
             saveState();
+            bumpIncense();
             createIncenseParticles();
             return;
         }
@@ -333,6 +406,7 @@
         updateIncenseUI();
         updateMeritUI();
         saveState();
+        bumpIncense();
 
         // Create particle effects
         createIncenseParticles();
@@ -645,19 +719,14 @@
 
     // ============ 视觉效果 ============
     function animateStats() {
-        // Slowly increment stats for atmosphere
+        // 每秒刷新「更新于」时间戳；每 3 秒按锚点重算数字（自然增长 + 时段在线抖动）
+        const st = document.getElementById('stats-time');
         setInterval(() => {
-            State.stats.totalIncense += Math.floor(Math.random() * 3);
-            State.stats.totalBlessings += Math.random() < 0.3 ? 1 : 0;
-            State.stats.onlineCount += Math.floor(Math.random() * 5) - 2;
-            State.stats.onlineCount = Math.max(200, Math.min(500, State.stats.onlineCount));
-
-            const ti = document.getElementById('total-incense');
-            const tb = document.getElementById('total-blessings');
-            const oc = document.getElementById('online-count');
-            if (ti) ti.textContent = State.stats.totalIncense.toLocaleString();
-            if (tb) tb.textContent = State.stats.totalBlessings.toLocaleString();
-            if (oc) oc.textContent = State.stats.onlineCount;
+            if (st) st.textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+        }, 1000);
+        setInterval(() => {
+            calcStats();
+            renderStats();
         }, 3000);
     }
 
