@@ -259,8 +259,36 @@ section{position:relative;z-index:1}
 }
 .burner-base{position:absolute;bottom:-6px;left:-6px;right:-6px;height:10px;background:var(--gold-dk);border-radius:2px}
 .incense-sticks{position:absolute;top:-30px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:6px;height:40px}
-.incense-stick{width:3px;background:linear-gradient(180deg,var(--red-lt),var(--gold));border-radius:2px;box-shadow:0 0 6px var(--red-glow)}
-.smoke-container{position:absolute;top:-70px;left:0;right:0;pointer-events:none}
+.incense-stick{
+  width:3px;height:34px;position:relative;
+  background:linear-gradient(180deg,var(--red-lt),var(--gold));
+  border-radius:2px 2px 0 0;box-shadow:0 0 6px var(--red-glow);
+  animation:incenseFlicker 2s ease-in-out infinite alternate;
+}
+.incense-stick::before{
+  content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--gold-lt);
+  box-shadow:0 0 8px var(--red-lt),0 0 4px var(--gold-lt);
+}
+@keyframes incenseFlicker{0%{opacity:.8}100%{opacity:1}}
+.incense-deco{
+  width:3px;height:34px;position:relative;
+  background:linear-gradient(180deg,var(--red-lt),var(--gold));
+  border-radius:2px 2px 0 0;box-shadow:0 0 6px var(--red-glow);
+  animation:incenseFlicker 2s ease-in-out infinite alternate;
+}
+.incense-deco::before{
+  content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--gold-lt);
+  box-shadow:0 0 8px var(--red-lt),0 0 4px var(--gold-lt);
+}
+.smoke-container{position:absolute;top:-70px;left:0;right:0;height:60px;pointer-events:none}
+.smoke-particle{
+  position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;
+  background:rgba(232,200,120,.35);box-shadow:0 0 6px rgba(232,200,120,.25);
+  animation:smokeRise 3s ease-out infinite;
+}
+@keyframes smokeRise{0%{transform:translateY(0) scale(.8);opacity:.55}100%{transform:translateY(-55px) scale(2.2);opacity:0}}
 .mini-stick{display:inline-block;width:2px;margin:0 2px;background:var(--gold);border-radius:1px;vertical-align:bottom}
 
 /* ============ 上香区 ============ */
