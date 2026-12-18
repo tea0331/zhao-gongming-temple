@@ -16,7 +16,8 @@
     <meta name="twitter:title" content="正一龙虎玄坛真君财神赵公明 | God of Wealth Temple">
     <meta name="twitter:description" content="Light virtual incense, draw fortune sticks, and receive blessings from Zhao Gongming - the God of Wealth">
     <link rel="stylesheet" href="assets/css/darkgold.css?v=1">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩️</text></svg>">
+    <link rel="stylesheet" href="assets/css/icons.css?v=1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a24b' stroke-width='2'%3E%3Cpath d='M3 6h18M5 6v14M19 6v14M2 4h20M9 6v4M15 6v4M8 20h8'/%3E%3C/svg%3E">
     <!-- Google Fonts：宋体（庄重）+ Cinzel（英文） -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +33,7 @@
     <!-- 加载动画 -->
     <div id="loading-screen">
         <div class="loading-content">
-            <div class="tai-chi">☯</div>
+            <div class="tai-chi-ico"><i class="ico i-taiji"></i></div>
             <p class="loading-text">正一龙虎玄坛真君财神赵公明</p>
             <p class="loading-sub">Temple of the God of Wealth</p>
         </div>
@@ -42,7 +43,7 @@
     <nav id="navbar">
         <div class="nav-inner">
             <div class="nav-brand">
-                <span class="brand-icon">⛩️</span>
+                <span class="brand-icon"><i class="ico i-torii"></i></span>
                 <span class="brand-text">财神庙</span>
             </div>
             <div class="nav-links">
@@ -53,13 +54,13 @@
                     <a href="#tudi" data-i18n="nav.tudi" data-requires-permission="tudi">土地殿</a>
                     <a href="#mazu" data-i18n="nav.mazu" data-requires-permission="mazu">天后宫</a>
                 <a href="#membership" data-i18n="nav.membership">功德</a>
-                <a href="#charity">🕊️ 善款</a>
+                <a href="#charity"><i class="ico i-dove"></i>善款</a>
             </div>
             <div class="nav-actions">
-                <button id="lang-toggle" class="btn-icon" title="中文/English">🌐</button>
+                <button id="lang-toggle" class="btn-icon" title="中文/English"><i class="ico i-globe"></i></button>
                 <button id="login-btn" class="btn-primary btn-sm" data-i18n="nav.login">登录</button>
             </div>
-            <button id="mobile-menu" class="btn-icon mobile-only">☰</button>
+            <button id="mobile-menu" class="btn-icon mobile-only"><i class="ico i-menu"></i></button>
         </div>
     </nav>
 
@@ -99,7 +100,7 @@
             <p class="stats-disclaimer" data-i18n="hero.disclaimer">* 本站为玄学文化体验站点，香火数据为演示模拟，仅供参拜体验</p>
             <div class="hero-cta-group">
                 <a href="#incense" class="btn-hero" data-i18n="hero.cta">进入庙宇 · 诚心祈福</a>
-                <a href="#membership" class="btn-hero-secondary">🏅 点亮长明灯</a>
+                <a href="#membership" class="btn-hero-secondary"><i class="ico i-medal"></i>点亮长明灯</a>
             </div>
         </div>
     </section>
@@ -110,7 +111,7 @@
             <!-- 神像主标题 - 庙宇介绍风格 -->
             <div class="deity-temple-header">
                 <div class="temple-intro">
-                    <h1 class="temple-name">🏛️ 玄坛财神殿</h1>
+                    <h1 class="temple-name"><i class="ico i-temple"></i>玄坛财神殿</h1>
                     <p class="temple-desc">玄坛正神 · 黑虎镇山 · 掌御财帛 · 广纳财源</p>
                 </div>
             </div>
@@ -139,9 +140,9 @@
     <!-- 上香区 -->
     <section id="incense" class="incense-section">
         <div class="section-header">
-            <h2 data-i18n="incense.title">🙏 诚心上香</h2>
+            <h2 data-i18n="incense.title" class="with-ico i-hands">诚心上香</h2>
             <p data-i18n="incense.subtitle">心诚则灵 · 每日可免费上三炷香</p>
-            <div class="section-divider">🕯️ ← 诚心上香 → 🕯️</div>
+            <div class="section-divider"><i class="ico i-candle"></i>诚心上香</div>
         </div>
         <div class="incense-panel">
             <div class="incense-counter">
@@ -184,8 +185,8 @@
                     <span class="incense-name" data-i18n="incense.wisdom">学业香</span>
                 </button>
             </div>
-            <button id="light-incense-btn" class="btn-primary btn-lg" data-i18n="incense.light">
-                🙏 诚心上香
+            <button id="light-incense-btn" class="with-ico i-hands btn-primary btn-lg" data-i18n="incense.light">
+                诚心上香
             </button>
             <p class="incense-note" data-i18n="incense.note">* 每日免费3炷香 · 信众5炷 · 福信10炷 · 虔信无限</p>
         </div>
@@ -200,9 +201,9 @@
     <!-- 求签区 -->
     <section id="divination" class="divination-section">
         <div class="section-header">
-            <h2 data-i18n="divination.title">🏮 财神求签</h2>
+            <h2 data-i18n="divination.title" class="with-ico i-lantern">财神求签</h2>
             <p data-i18n="divination.subtitle">摇签筒 · 求神指引 · 一签问一事</p>
-            <div class="section-divider">🏮 ← 摇签求福 → 🏮</div>
+            <div class="section-divider"><i class="ico i-lantern"></i>摇签求福</div>
         </div>
         <div class="divination-panel">
             <div class="stick-cylinder" id="stick-cylinder">
@@ -224,8 +225,8 @@
                     <option value="general" data-i18n="divination.cat.general">综合</option>
                 </select>
             </div>
-            <button id="draw-stick-btn" class="btn-primary btn-lg" data-i18n="divination.draw">
-                🏮 摇签求签
+            <button id="draw-stick-btn" class="with-ico i-lantern btn-primary btn-lg" data-i18n="divination.draw">
+                摇签求签
             </button>
             <p class="divination-note" data-i18n="divination.note">* 信众每日1次免费 · 付费¥6/$0.99</p>
         </div>
@@ -252,9 +253,9 @@
                 </div>
                 <div class="result-actions">
                     <button class="btn-secondary" id="deep-interpret-btn" data-i18n="divination.deep">
-                        🔮 深度解签 ¥28/$4.99
+                        <i class="ico i-crystal"></i>深度解签 ¥28/$4.99
                     </button>
-                    <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-deep-reading" class="lemonsqueezy-button btn-secondary btn-payment-intl" style="display:none;">🔮 Deep Reading $4.99</a>
+                    <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-deep-reading" class="lemonsqueezy-button btn-secondary btn-payment-intl" style="display:none;">Deep Reading $4.99</a>
                     <button class="btn-secondary" id="new-stick-btn" data-i18n="divination.redraw">
                         再求一签
                     </button>
@@ -266,9 +267,9 @@
     <!-- 算卦区 -->
     <section id="iching" class="iching-section">
         <div class="section-header">
-            <h2 data-i18n="iching.title">☯ 六爻算卦</h2>
+            <h2 data-i18n="iching.title" class="with-ico i-taiji">六爻算卦</h2>
             <p data-i18n="iching.subtitle">梅花易数 · 诚心起卦 · 财神指引</p>
-            <div class="section-divider">☯ ← 诚心起卦 → ☯</div>
+            <div class="section-divider"><i class="ico i-taiji"></i>诚心起卦</div>
         </div>
         <div class="iching-panel">
             <div class="trigram-display">
@@ -286,8 +287,8 @@
                 <label data-i18n="iching.question">心中所问：</label>
                 <input type="text" id="iching-question" placeholder="请在心中默念您的问题..." data-i18n-placeholder="iching.placeholder">
             </div>
-            <button id="cast-hexagram-btn" class="btn-primary btn-lg" data-i18n="iching.cast">
-                ☯ 诚心起卦
+            <button id="cast-hexagram-btn" class="with-ico i-taiji btn-primary btn-lg" data-i18n="iching.cast">
+                诚心起卦
             </button>
             <p class="iching-note" data-i18n="iching.note">* 付费¥12/$1.99 · 福信每日2次 · 虔信无限</p>
         </div>
@@ -324,7 +325,7 @@
     <!-- 偏殿一：土地公土地母 -->
     <section id="tudi" class="side-hall-section">
         <div class="section-header">
-            <h2>🏠 福德正神殿</h2>
+            <h2><i class="ico i-temple"></i>福德正神殿</h2>
             <p>土地公 · 土地母 · 保一方平安 · 佑五谷丰登</p>
         </div>
         <div class="side-hall-container">
@@ -336,10 +337,10 @@
                 <p class="hall-desc">土地公又称福德正神，掌管一方土地，保佑五谷丰登、家宅平安、生意兴隆。土地母辅佐左右，赐福纳祥。诚心供奉，保一方风调雨顺。</p>
                 <p class="hall-desc-en">Lord of the Land and Lady of the Land — Guardians of the Earth, protectors of harvest, home, and prosperity.</p>
                 <div class="hall-offerings">
-                    <button class="offering-btn" data-deity="tudi" data-type="fruit">🍎 供果</button>
-                    <button class="offering-btn" data-deity="tudi" data-type="tea">🍵 敬茶</button>
-                    <button class="offering-btn" data-deity="tudi" data-type="rice">🍚 供饭</button>
-                    <button class="offering-btn" data-deity="tudi" data-type="incense">🕯️ 上香</button>
+                    <button class="offering-btn" data-deity="tudi" data-type="fruit"><i class="ico i-apple"></i>供果</button>
+                    <button class="offering-btn" data-deity="tudi" data-type="tea"><i class="ico i-tea"></i>敬茶</button>
+                    <button class="offering-btn" data-deity="tudi" data-type="rice"><i class="ico i-rice"></i>供饭</button>
+                    <button class="offering-btn" data-deity="tudi" data-type="incense"><i class="ico i-candle"></i>上香</button>
                 </div>
                 <p class="hall-note">* 供奉免费 · 广积福田 · 福德自来</p>
             </div>
@@ -349,7 +350,7 @@
     <!-- 偏殿二：妈祖 -->
     <section id="mazu" class="side-hall-section mazu-section">
         <div class="section-header">
-            <h2>🌊 天后宫</h2>
+            <h2><i class="ico i-wave"></i>天后宫</h2>
             <p>天上圣母 · 护海女神 · 保佑平安 · 普度众生</p>
         </div>
         <div class="side-hall-container">
@@ -361,10 +362,10 @@
                 <p class="hall-desc">妈祖原名林默娘，被尊为天上圣母、护海女神。庇佑出海平安、风调雨顺、消灾解难。千年来护佑无数苍生，慈航普度。</p>
                 <p class="hall-desc-en">Mazu — Goddess of the Sea, Protector of Sailors. She watches over all who travel upon the waters and brings peace to the world.</p>
                 <div class="hall-offerings">
-                    <button class="offering-btn" data-deity="mazu" data-type="flower">🌸 献花</button>
-                    <button class="offering-btn" data-deity="mazu" data-type="lamp">🏮 点灯</button>
-                    <button class="offering-btn" data-deity="mazu" data-type="tea">🍵 敬茶</button>
-                    <button class="offering-btn" data-deity="mazu" data-type="incense">🕯️ 上香</button>
+                    <button class="offering-btn" data-deity="mazu" data-type="flower"><i class="ico i-flower"></i>献花</button>
+                    <button class="offering-btn" data-deity="mazu" data-type="lamp"><i class="ico i-lantern"></i>点灯</button>
+                    <button class="offering-btn" data-deity="mazu" data-type="tea"><i class="ico i-tea"></i>敬茶</button>
+                    <button class="offering-btn" data-deity="mazu" data-type="incense">上香</button>
                 </div>
                 <p class="hall-note">* 供奉免费 · 护佑平安 · 慈航普度</p>
             </div>
@@ -374,68 +375,68 @@
     <!-- 会员/功德区 -->
     <section id="membership" class="membership-section">
         <div class="section-header">
-            <h2 data-i18n="membership.title">🏅 功德会员</h2>
+            <h2 data-i18n="membership.title" class="with-ico i-medal">功德会员</h2>
             <p data-i18n="membership.subtitle">广积功德 · 福报自来</p>
         </div>
         <div class="membership-plans">
             <div class="plan-card plan-free tier-1">
-                <div class="plan-icon">🙏</div>
+                <div class="plan-icon"><i class="ico i-hands"></i></div>
                 <h3 data-i18n="membership.free.name">信众</h3>
                 <p class="plan-price" data-i18n="membership.free.price">免费</p>
                 <ul class="plan-features">
-                    <li data-i18n="membership.free.f1">✅ 每日5炷免费香</li>
-                    <li data-i18n="membership.free.f2">✅ 每日1次免费求签</li>
-                    <li data-i18n="membership.free.f3">✅ 基础解签</li>
+                    <li class="with-ico i-check" data-i18n="membership.free.f1">每日5炷免费香</li>
+                    <li class="with-ico i-check" data-i18n="membership.free.f2">每日1次免费求签</li>
+                    <li class="with-ico i-check" data-i18n="membership.free.f3">基础解签</li>
                 </ul>
                 <button class="btn-secondary" data-i18n="membership.free.btn">注册成为信众</button>
             </div>
             <div class="plan-card plan-monthly popular tier-2">
                 <div class="popular-badge" data-i18n="membership.popular">最受欢迎</div>
-                <div class="plan-icon">💰</div>
+                <div class="plan-icon"><i class="ico i-money"></i></div>
                 <h3 data-i18n="membership.monthly.name">福信</h3>
                 <p class="plan-price">¥28<span data-i18n="membership.permonth">/月</span></p>
                 <p class="plan-price-usd">$4.99/mo</p>
                 <ul class="plan-features">
-                    <li data-i18n="membership.monthly.f1">✅ 每日10炷香</li>
-                    <li data-i18n="membership.monthly.f2">✅ 每日3次求签</li>
-                    <li data-i18n="membership.monthly.f3">✅ 每日2次算卦</li>
-                    <li data-i18n="membership.monthly.f4">✅ 深度解签</li>
-                    <li data-i18n="membership.monthly.f5">✅ 财运加持特效</li>
+                    <li class="with-ico i-check" data-i18n="membership.monthly.f1">每日10炷香</li>
+                    <li class="with-ico i-check" data-i18n="membership.monthly.f2">每日3次求签</li>
+                    <li class="with-ico i-check" data-i18n="membership.monthly.f3">每日2次算卦</li>
+                    <li class="with-ico i-check" data-i18n="membership.monthly.f4">深度解签</li>
+                    <li class="with-ico i-check" data-i18n="membership.monthly.f5">财运加持特效</li>
                 </ul>
                 <button class="btn-primary" data-plan="blessed-monthly" data-i18n="membership.monthly.btn">开通福信</button>
                 <!-- Lemon Squeezy 国际支付按钮（海外用户可见） -->
-                <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-blessed" class="lemonsqueezy-button btn-primary btn-payment-intl" style="display:none;">💳 Pay $4.99/mo</a>
+                <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-blessed" class="lemonsqueezy-button btn-primary btn-payment-intl" style="display:none;">Pay $4.99/mo</a>
             </div>
             <div class="plan-card plan-vip tier-3">
-                <div class="plan-icon">🐉</div>
+                <div class="plan-icon"><i class="ico i-dragon"></i></div>
                 <h3 data-i18n="membership.vip.name">虔信 VIP</h3>
                 <p class="plan-price">¥68<span data-i18n="membership.permonth">/月</span></p>
                 <p class="plan-price-usd">$12.99/mo</p>
                 <ul class="plan-features">
-                    <li data-i18n="membership.vip.f1">✅ 无限上香</li>
-                    <li data-i18n="membership.vip.f2">✅ 无限求签算卦</li>
-                    <li data-i18n="membership.vip.f3">✅ 专属签诗解读</li>
-                    <li data-i18n="membership.vip.f4">✅ 财运加持特效</li>
-                    <li data-i18n="membership.vip.f5">✅ 生日专属祈福</li>
+                    <li class="with-ico i-check" data-i18n="membership.vip.f1">无限上香</li>
+                    <li class="with-ico i-check" data-i18n="membership.vip.f2">无限求签算卦</li>
+                    <li class="with-ico i-check" data-i18n="membership.vip.f3">专属签诗解读</li>
+                    <li class="with-ico i-check" data-i18n="membership.vip.f4">财运加持特效</li>
+                    <li class="with-ico i-check" data-i18n="membership.vip.f5">生日专属祈福</li>
                 </ul>
                 <button class="btn-primary" data-plan="devoted-monthly" data-i18n="membership.vip.btn">开通虔信</button>
-                <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-devoted" class="lemonsqueezy-button btn-primary btn-payment-intl" style="display:none;">💳 Pay $12.99/mo</a>
+                <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-devoted" class="lemonsqueezy-button btn-primary btn-payment-intl" style="display:none;">Pay $12.99/mo</a>
             </div>
         </div>
         <div class="annual-plan">
             <div class="annual-card">
-                <div class="annual-crown">👑 至尊牌位 · 限量 108 席</div>
+                <div class="annual-crown"><i class="ico i-crown"></i>至尊牌位 · 限量 108 席</div>
                 <span class="annual-badge" data-i18n="membership.annual.save">省¥228</span>
-                <h3 data-i18n="membership.annual.name">🐉 大功德主（年费）</h3>
+                <h3 data-i18n="membership.annual.name" class="with-ico i-dragon">大功德主（年费）</h3>
                 <p class="annual-price">¥588/年 <span class="annual-usd">$99/year</span></p>
                 <p data-i18n="membership.annual.desc">全部虔信权益 + 生日专属祈福 + 签诗历史回溯 + 专属道长祝祷</p>
                 <div class="annual-perks">
-                    <span>✦ 专属道长祝祷</span>
-                    <span>✦ 签诗历史回溯</span>
-                    <span>✦ 功德榜题名</span>
+                    <span><i class="ico i-star"></i>专属道长祝祷</span>
+                    <span><i class="ico i-star"></i>签诗历史回溯</span>
+                    <span><i class="ico i-star"></i>功德榜题名</span>
                 </div>
                 <button class="btn-primary btn-lg" data-plan="grand-patron" data-i18n="membership.annual.btn">成为大功德主</button>
-                <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-annual" class="lemonsqueezy-button btn-primary btn-lg btn-payment-intl" style="display:none;">💳 Pay $99/year</a>
+                <a href="https://asuanai.lemonsqueezy.com/checkout/buy/placeholder-annual" class="lemonsqueezy-button btn-primary btn-lg btn-payment-intl" style="display:none;">Pay $99/year</a>
             </div>
         </div>
     </section>
@@ -443,29 +444,29 @@
     <!-- 开光法会 -->
     <section id="kaiguang" class="kaiguang-section">
         <div class="section-header">
-            <h2>🎊 开光法会 · 圆满</h2>
+            <h2><i class="ico i-celebrate"></i>开光法会 · 圆满</h2>
             <p>四月初一吉时 · 请神入位 · 开光已成 · 庙宇启用</p>
         </div>
         <div class="kaiguang-container">
             <div class="kaiguang-notice">
-                <div class="notice-seal">📜</div>
+                <div class="notice-seal"><i class="ico i-scroll"></i></div>
                 <h3>正一龙虎玄坛真君财神赵公明</h3>
-                <h4>✅ 开光法会已于四月初一吉时圆满</h4>
+                <h4><i class="ico i-check"></i>开光法会已于四月初一吉时圆满</h4>
                 <div class="notice-body">
                     <p>已于<strong>农历四月初一（公历2026年5月17日）</strong>吉时，为正一龙虎玄坛真君财神赵公明线上庙宇圆满举行开光法会。</p>
                     <p>已恭请：</p>
                     <ul>
-                        <li>🏯 <strong>正殿</strong>：正一龙虎玄坛真君财神赵公明 ✅ 已开光入位</li>
-                        <li>🏠 <strong>偏殿</strong>：福德正神土地公 · 土地母 <span class="approved-tag">✅ 已允准开放</span></li>
-                        <li>🌊 <strong>偏殿</strong>：天上圣母妈祖 <span class="approved-tag">✅ 已允准开放</span></li>
+                        <li><i class="ico i-temple"></i><strong>正殿</strong>：正一龙虎玄坛真君财神赵公明 <span class="inline-ok"><i class="ico i-check"></i>已开光入位</span></li>
+                        <li><i class="ico i-temple"></i><strong>偏殿</strong>：福德正神土地公 · 土地母 <span class="approved-tag"><i class="ico i-check"></i>已允准开放</span></li>
+                        <li><i class="ico i-wave"></i><strong>偏殿</strong>：天上圣母妈祖 <span class="approved-tag"><i class="ico i-check"></i>已允准开放</span></li>
                     </ul>
                     <p>开光吉日择定依据老黄历，四月初一宜开光、祈福、祭祀，为大吉之日。</p>
                     <p>法会当日已圆满举行：</p>
                     <ol>
-                        <li>🕯️ 请神仪式 — 恭请赵公明神像入位 ✅</li>
-                        <li>🙏 开光点眼 — 赋予神像灵性 ✅</li>
-                        <li>🏮 安龙奠土 — 镇守庙宇安宁 ✅</li>
-                        <li>✨ 洒净祈福 — 普施福泽于信众 ✅</li>
+                        <li><i class="ico i-candle"></i>请神仪式 — 恭请赵公明神像入位 <i class="ico i-check"></i></li>
+                        <li><i class="ico i-hands"></i>开光点眼 — 赋予神像灵性 <i class="ico i-check"></i></li>
+                        <li><i class="ico i-lantern"></i>安龙奠土 — 镇守庙宇安宁 <i class="ico i-check"></i></li>
+                        <li><i class="ico i-star"></i>洒净祈福 — 普施福泽于信众 <i class="ico i-check"></i></li>
                     </ol>
                 </div>
                 <div class="kaiguang-countdown" style="display:none;">
@@ -490,13 +491,13 @@
                     </div>
                 </div>
                 <div class="kaiguang-schedule">
-                    <h4>📅 开光吉日一览</h4>
+                    <h4><i class="ico i-calendar"></i>开光吉日一览</h4>
                     <table class="schedule-table">
                         <thead>
                             <tr><th>公历</th><th>农历</th><th>星期</th><th>备注</th></tr>
                         </thead>
                         <tbody>
-                            <tr class="selected-date"><td>5月17日</td><td>四月初一</td><td>日</td><td>✅ 开光圆满</td></tr>
+                            <tr class="selected-date"><td>5月17日</td><td>四月初一</td><td>日</td><td><i class="ico i-check"></i>开光圆满</td></tr>
                             <tr><td>5月5日</td><td>三月十九</td><td>二</td><td>备选</td></tr>
                             <tr><td>5月11日</td><td>三月廿五</td><td>一</td><td>备选</td></tr>
                             <tr><td>5月12日</td><td>三月廿六</td><td>二</td><td>备选</td></tr>
@@ -505,7 +506,7 @@
                     </table>
                 </div>
                 <div class="kaiguang-actions">
-                    <p class="kaiguang-note">🎉 开光法会已圆满，庙宇正式启用 · 信众可上香祈福 · 诚心即得庇佑</p>
+                    <p class="kaiguang-note"><i class="ico i-celebrate"></i>开光法会已圆满，庙宇正式启用 · 信众可上香祈福 · 诚心即得庇佑</p>
                 </div>
             </div>
         </div>
@@ -514,19 +515,19 @@
     <!-- 善款公示 -->
     <section id="charity" class="charity-section">
         <div class="section-header">
-            <h2>🕊️ 积善行德</h2>
+            <h2><i class="ico i-dove"></i>积善行德</h2>
             <p>取之于信众 · 用之于苍生 · 善款明细公开透明</p>
         </div>
         <div class="charity-container">
             <div class="charity-pledge">
-                <div class="pledge-icon">🕊️</div>
+                <div class="pledge-icon"><i class="ico i-dove"></i></div>
                 <h3>本庙善款承诺</h3>
                 <p>财神庙所有收入，扣除运营成本后，<strong>全部捐赠慈善</strong>。</p>
                 <ul class="pledge-list">
-                    <li>🕊️ 每笔善款去向公开透明</li>
-                    <li>📊 季度公示收支明细</li>
-                    <li>🏫 优先捐助：教育助学 · 扶贫济困 · 敬老助残</li>
-                    <li>📋 接受信众监督，可随时查询</li>
+                    <li><i class="ico i-dove"></i>每笔善款去向公开透明</li>
+                    <li><i class="ico i-chart"></i>季度公示收支明细</li>
+                    <li><i class="ico i-school"></i>优先捐助：教育助学 · 扶贫济困 · 敬老助残</li>
+                    <li><i class="ico i-clipboard"></i>接受信众监督，可随时查询</li>
                 </ul>
             </div>
             <div class="charity-stats">
@@ -544,7 +545,7 @@
                 </div>
             </div>
             <div class="charity-records">
-                <h4>📜 善款记录</h4>
+                <h4><i class="ico i-scroll"></i>善款记录</h4>
                 <p class="charity-empty">善款通道筹备中 · 开通后将逐笔实时公示，接受十方信众监督</p>
             </div>
             <p class="charity-note">* 正一龙虎玄坛真君财神赵公明：取财有道，用财有义</p>
@@ -554,14 +555,14 @@
     <!-- 分享祈福 -->
     <section id="share" class="share-section">
         <div class="section-header">
-            <h2>📢 分享祈福</h2>
+            <h2><i class="ico i-megaphone"></i>分享祈福</h2>
             <p>将福运分享给亲友 · Share blessings with friends</p>
         </div>
         <div class="share-buttons">
-            <a href="#" class="share-btn share-wechat" id="share-wechat">💬 微信</a>
-            <a href="#" class="share-btn share-twitter" id="share-twitter">🐦 Twitter</a>
-            <a href="#" class="share-btn share-facebook" id="share-facebook">📘 Facebook</a>
-            <a href="#" class="share-btn share-copy" id="share-copy">📋 复制链接</a>
+            <a href="#" class="share-btn share-wechat" id="share-wechat"><i class="ico i-chat"></i>微信</a>
+            <a href="#" class="share-btn share-twitter" id="share-twitter"><i class="ico i-bird"></i>Twitter</a>
+            <a href="#" class="share-btn share-facebook" id="share-facebook"><i class="ico i-book"></i>Facebook</a>
+            <a href="#" class="share-btn share-copy" id="share-copy"><i class="ico i-clipboard"></i>复制链接</a>
         </div>
     </section>
 
@@ -569,37 +570,37 @@
     <div id="login-modal" class="modal hidden">
         <div class="modal-backdrop"></div>
         <div class="modal-content">
-            <button class="modal-close" id="modal-close">✕</button>
-            <h3 data-i18n="login.title">🙏 诚心登录</h3>
+            <button class="modal-close" id="modal-close"><i class="ico i-close"></i></button>
+            <h3 data-i18n="login.title" class="with-ico i-hands">诚心登录</h3>
             <p data-i18n="login.subtitle">登录后可上香、求签、积功德</p>
             <div class="login-buttons">
                 <button class="btn-social btn-wechat" id="login-wechat">
-                    <span class="social-icon">💬</span>
+                    <span class="social-icon"><i class="ico i-chat"></i></span>
                     <span>微信登录</span>
                 </button>
                 <button class="btn-social btn-xiaohongshu" id="login-xhs">
-                    <span class="social-icon">📕</span>
+                    <span class="social-icon"><i class="ico i-book"></i></span>
                     <span>小红书登录</span>
                 </button>
                 <button class="btn-social btn-facebook" id="login-facebook">
-                    <span class="social-icon">📘</span>
+                    <span class="social-icon"><i class="ico i-book"></i></span>
                     <span>Facebook</span>
                 </button>
                 <button class="btn-social btn-twitter" id="login-twitter">
-                    <span class="social-icon">🐦</span>
+                    <span class="social-icon"><i class="ico i-bird"></i></span>
                     <span>Twitter / X</span>
                 </button>
                 <button class="btn-social btn-google" id="login-google">
-                    <span class="social-icon">🌐</span>
+                    <span class="social-icon"><i class="ico i-globe"></i></span>
                     <span>Google</span>
                 </button>
                 <button class="btn-social btn-apple" id="login-apple">
-                    <span class="social-icon">🍎</span>
+                    <span class="social-icon"><i class="ico i-apple"></i></span>
                     <span>Apple</span>
                 </button>
             </div>
             <div class="admin-login">
-                <div class="admin-login-divider"><span>⛩️ 庙主通道</span></div>
+                <div class="admin-login-divider"><span><i class="ico i-torii"></i>庙主通道</span></div>
                 <div class="admin-login-fields">
                     <input type="text" id="admin-username" placeholder="用户名" autocomplete="off">
                     <input type="password" id="admin-password" placeholder="密码" autocomplete="off">
@@ -615,7 +616,7 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <span>⛩️</span>
+                <span><i class="ico i-torii"></i></span>
                 <span>正一龙虎玄坛真君财神赵公明</span>
             </div>
             <div class="footer-links">

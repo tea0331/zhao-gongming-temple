@@ -503,7 +503,8 @@ section{position:relative;z-index:1}
   background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt),var(--gold-dk));
   border-radius:2px;white-space:nowrap;
 }
-.plan-icon{font-size:38px;margin-bottom:10px;filter:sepia(.5) saturate(1.4)}
+.plan-icon{margin-bottom:12px;color:var(--gold-lt)}
+.plan-icon .ico{width:40px;height:40px}
 .plan-card h3{font-size:20px;color:var(--gold-lt);letter-spacing:3px}
 .plan-price{font-family:var(--font-en);font-size:30px;color:var(--gold-lt);font-weight:700;margin:12px 0 4px}
 .plan-price span{font-size:14px;color:var(--ink-2)}
@@ -530,7 +531,7 @@ section{position:relative;z-index:1}
 .plan-card.tier-2:hover{transform:scale(1.06) translateY(-4px)}
 /* 主推卡底部转化提示 */
 .plan-card.tier-2 .plan-features::after{
-  content:'✦ 多数善信的选择';display:block;text-align:center;
+  content:'多数善信的选择';display:block;text-align:center;
   font-size:11px;color:var(--gold);letter-spacing:2px;margin-top:14px;opacity:.85;
 }
 /* 年费 · 鎏金顶级牌位 */
@@ -675,6 +676,18 @@ footer{border-top:1px solid var(--line);background:var(--bg-0);padding:40px 20px
 .footer-links a:hover{color:var(--gold-lt)}
 .footer-copy{font-family:var(--font-en);font-size:11px;color:var(--ink-2)}
 .footer-disclaimer{font-size:11px;color:var(--ink-2);margin-top:8px}
+
+/* ============ P4 暗金 SVG 图标尺寸微调 ============ */
+.notice-seal .ico{width:36px;height:36px}
+.pledge-icon .ico{width:40px;height:40px}
+.approved-tag .ico,.inline-ok .ico{width:.9em;height:.9em;vertical-align:-0.1em;margin-right:.15em}
+.brand-icon .ico{width:22px;height:22px}
+.tai-chi-ico{color:var(--gold-lt)}
+.tai-chi-ico .ico{width:64px;height:64px;filter:drop-shadow(0 0 10px var(--gold-glow))}
+.social-icon .ico{width:18px;height:18px;vertical-align:-0.25em}
+.admin-login-divider .ico{width:1em;height:1em}
+.annual-crown .ico{width:1.1em;height:1.1em}
+.admin-dashboard .ico,#admin-dashboard .ico{width:1em;height:1em;vertical-align:-0.12em;margin-right:.25em}
 
 /* ============ 响应式 ============ */
 @media(max-width:900px){

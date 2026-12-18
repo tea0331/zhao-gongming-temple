@@ -328,7 +328,7 @@
                 const text = encodeURIComponent(State.lang === 'zh' ? '我在正一龙虎玄坛真君财神赵公明庙祈福，快来一起上香！' : 'I\'m praying at the Temple of Zhao Gongming - God of Wealth! Join me!');
                 const id = btn.id;
                 if (id === 'share-wechat') {
-                    alert(State.lang === 'zh' ? '请截图分享到微信朋友圈 🙏' : 'Please screenshot and share on WeChat 🙏');
+                    alert(State.lang === 'zh' ? '请截图分享到微信朋友圈' : 'Please screenshot and share on WeChat');
                 } else if (id === 'share-twitter') {
                     window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + url, '_blank');
                 } else if (id === 'share-facebook') {
@@ -361,8 +361,8 @@
 
                 // Show brief blessing
                 const msg = State.lang === 'zh'
-                    ? `🙏 已向${deityName}供奉${typeName}，功德+5`
-                    : `🙏 Offered ${typeName} to ${deityName}, merit +5`;
+                    ? `已向${deityName}供奉${typeName}，功德+5`
+                    : `Offered ${typeName} to ${deityName}, merit +5`;
                 showBlessingAnimation(msg);
             });
         });
@@ -662,7 +662,7 @@
             id: 'user_' + Date.now(),
             provider: provider,
             name: providerNames[provider] + '用户',
-            level: 'believer', // guest → believer → blessed → devoted
+            level: 'believer', // guest -> believer -> blessed -> devoted
             incenseLimit: 5
         };
         State.incenseLimit = 5;
@@ -670,7 +670,7 @@
         // Update UI
         const loginBtn = document.getElementById('login-btn');
         if (loginBtn) {
-            loginBtn.textContent = '🙏 ' + State.user.name;
+            loginBtn.innerHTML = '<i class="ico i-hands"></i>' + State.user.name;
             loginBtn.disabled = true;
         }
 
@@ -691,7 +691,7 @@
             State.user = {
                 id: 'admin_001',
                 provider: 'admin',
-                name: '⛩️ 庙主',
+                name: '庙主',
                 level: 'admin',
                 incenseLimit: 9999
             };
@@ -700,7 +700,7 @@
 
             const loginBtn = document.getElementById('login-btn');
             if (loginBtn) {
-                loginBtn.textContent = '⛩️ 庙主';
+                loginBtn.innerHTML = '<i class="ico i-torii"></i> 庙主';
                 loginBtn.style.background = 'linear-gradient(135deg, #d4a843, #b8860b)';
                 loginBtn.style.color = '#1a1a2e';
             }
@@ -753,7 +753,7 @@
         panel.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:8000;';
 
         const toggleBtn = document.createElement('button');
-        toggleBtn.textContent = '⛩️ 管理';
+        toggleBtn.innerHTML = '<i class="ico i-torii"></i> 管理';
         toggleBtn.style.cssText = 'background:linear-gradient(135deg,#d4a843,#b8860b);color:#1a1a2e;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 2px 10px rgba(212,168,67,0.4);';
         toggleBtn.addEventListener('click', toggleAdminDashboard);
         panel.appendChild(toggleBtn);
@@ -773,7 +773,7 @@
 
         const today = new Date().toLocaleDateString('zh-CN');
         
-        // 🔴 真实收入数据（目前为0，接支付后自动更新）
+        // 真实收入数据（目前为0，接支付后自动更新）
         const realRevenue = {
             incense: 0,
             divination: 0,
@@ -793,21 +793,21 @@
         estimate.total = estimate.incense + estimate.divination + estimate.iching + estimate.membership;
 
         dashboard.innerHTML = `
-            <h3 style="color:#d4a843;margin:0 0 15px 0;font-size:16px;">⛩️ 庙主管理面板</h3>
+            <h3 style="color:#d4a843;margin:0 0 15px 0;font-size:16px;"><i class="ico i-torii"></i>庙主管理面板</h3>
             <div style="border-bottom:1px solid rgba(212,168,67,0.2);padding-bottom:10px;margin-bottom:10px;">
-                <p style="margin:5px 0;color:#c4a35a;">📅 ${today}</p>
+                <p style="margin:5px 0;color:#c4a35a;"><i class="ico i-calendar"></i>${today}</p>
             </div>
             <div style="border-bottom:1px solid rgba(212,168,67,0.2);padding-bottom:10px;margin-bottom:10px;">
-                <h4 style="color:#ef5350;margin:5px 0;">💰 真实收入</h4>
+                <h4 style="color:#ef5350;margin:5px 0;"><i class="ico i-money"></i>真实收入</h4>
                 <p style="margin:3px 0;">上香：¥${realRevenue.incense}</p>
                 <p style="margin:3px 0;">求签：¥${realRevenue.divination}</p>
                 <p style="margin:3px 0;">算卦：¥${realRevenue.iching}</p>
                 <p style="margin:3px 0;">会员：¥${realRevenue.membership}</p>
                 <p style="margin:8px 0 3px;color:#ef5350;font-weight:700;font-size:16px;">合计：¥${realRevenue.total}</p>
-                <p style="margin:3px 0;font-size:0.75rem;color:#888;">⚠️ 支付未接入，当前无真实收入</p>
+                <p style="margin:3px 0;font-size:0.75rem;color:#888;"><i class="ico i-warn"></i>支付未接入，当前无真实收入</p>
             </div>
             <div style="border-bottom:1px solid rgba(212,168,67,0.2);padding-bottom:10px;margin-bottom:10px;">
-                <h4 style="color:#4caf50;margin:5px 0;">📈 收入预估（上线后保守估算）</h4>
+                <h4 style="color:#4caf50;margin:5px 0;"><i class="ico i-chart"></i>收入预估（上线后保守估算）</h4>
                 <p style="margin:3px 0;">上香：¥${estimate.incense}/天</p>
                 <p style="margin:3px 0;">求签：¥${estimate.divination}/天</p>
                 <p style="margin:3px 0;">算卦：¥${estimate.iching}/天</p>
@@ -816,21 +816,21 @@
                 <p style="margin:3px 0;font-size:0.75rem;color:#888;">* 基于行业数据的保守模拟，非真实</p>
             </div>
             <div style="border-bottom:1px solid rgba(212,168,67,0.2);padding-bottom:10px;margin-bottom:10px;">
-                <h4 style="color:#d4a843;margin:5px 0;">📊 今日数据</h4>
+                <h4 style="color:#d4a843;margin:5px 0;"><i class="ico i-chart"></i>今日数据</h4>
                 <p style="margin:3px 0;">在线人数：${State.stats.onlineCount}</p>
                 <p style="margin:3px 0;">累计上香（模拟）：${State.stats.totalIncense.toLocaleString()}</p>
                 <p style="margin:3px 0;">累计受福（模拟）：${State.stats.totalBlessings.toLocaleString()}</p>
             </div>
             <div style="border-bottom:1px solid rgba(212,168,67,0.2);padding-bottom:10px;margin-bottom:10px;">
-                <h4 style="color:#d4a843;margin:5px 0;">🚧 待完成</h4>
-                <p style="margin:3px 0;font-size:0.85rem;">☐ 接入微信支付/支付宝</p>
-                <p style="margin:3px 0;font-size:0.85rem;">☐ 接入Lemon Squeezy</p>
-                <p style="margin:3px 0;font-size:0.85rem;">☐ 接入后端数据库（真实订单）</p>
-                <p style="margin:3px 0;font-size:0.85rem;">☐ 偏殿待神明允准后开放</p>
-                <p style="margin:3px 0;font-size:0.85rem;">☐ 开光法会（5月17日）</p>
+                <h4 style="color:#d4a843;margin:5px 0;"><i class="ico i-wrench"></i>待完成</h4>
+                <p style="margin:3px 0;font-size:0.85rem;"><i class="ico i-box"></i>接入微信支付/支付宝</p>
+                <p style="margin:3px 0;font-size:0.85rem;"><i class="ico i-box"></i>接入Lemon Squeezy</p>
+                <p style="margin:3px 0;font-size:0.85rem;"><i class="ico i-box"></i>接入后端数据库（真实订单）</p>
+                <p style="margin:3px 0;font-size:0.85rem;"><i class="ico i-box"></i>偏殿待神明允准后开放</p>
+                <p style="margin:3px 0;font-size:0.85rem;"><i class="ico i-box"></i>开光法会（5月17日）</p>
             </div>
             <div>
-                <h4 style="color:#d4a843;margin:5px 0;">🔧 快捷操作</h4>
+                <h4 style="color:#d4a843;margin:5px 0;"><i class="ico i-wrench"></i>快捷操作</h4>
                 <button onclick="alert('功能开发中')" style="background:rgba(212,168,67,0.2);color:#f0d68a;border:1px solid rgba(212,168,67,0.3);padding:5px 10px;border-radius:4px;cursor:pointer;margin:3px;">修改签诗</button>
                 <button onclick="alert('功能开发中')" style="background:rgba(212,168,67,0.2);color:#f0d68a;border:1px solid rgba(212,168,67,0.3);padding:5px 10px;border-radius:4px;cursor:pointer;margin:3px;">查看日志</button>
                 <button onclick="alert('功能开发中')" style="background:rgba(212,168,67,0.2);color:#f0d68a;border:1px solid rgba(212,168,67,0.3);padding:5px 10px;border-radius:4px;cursor:pointer;margin:3px;">推送通知</button>
@@ -860,7 +860,7 @@
             const h = document.getElementById('cd-hours');
             const m = document.getElementById('cd-mins');
             const s = document.getElementById('cd-secs');
-            if (d) d.textContent = '🎉';
+            if (d) d.innerHTML = '<i class="ico i-star"></i>';
             if (h) h.textContent = '开';
             if (m) m.textContent = '光';
             if (s) s.textContent = '了';
@@ -890,7 +890,7 @@
         if (e.target && e.target.id === 'attend-kaiguang') {
             const name = prompt('请输入您的姓名 / Your name:');
             if (name && name.trim()) {
-                e.target.textContent = '✅ 已报名 · ' + name.trim();
+                e.target.innerHTML = '<i class="ico i-check"></i>已报名 · ' + name.trim();
                 e.target.style.background = 'linear-gradient(135deg, #4caf50, #2e7d32)';
                 e.target.disabled = true;
                 // 保存报名信息
@@ -903,7 +903,7 @@
     const savedSignup = localStorage.getItem('kaiguang-signup');
     const attendBtn = document.getElementById('attend-kaiguang');
     if (savedSignup && attendBtn) {
-        attendBtn.textContent = '✅ 已报名 · ' + savedSignup;
+        attendBtn.innerHTML = '<i class="ico i-check"></i>已报名 · ' + savedSignup;
         attendBtn.style.background = 'linear-gradient(135deg, #4caf50, #2e7d32)';
         attendBtn.disabled = true;
     }
