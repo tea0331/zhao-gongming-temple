@@ -630,6 +630,8 @@ section{position:relative;z-index:1}
   position:relative;width:min(440px,92vw);padding:36px 32px;text-align:center;
   background:linear-gradient(160deg,var(--bg-2),var(--bg-1));
   border:1px solid var(--line-strong);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.8),var(--shadow-gold);
+  /* 弹窗内容超高时可滚动，确保小屏也能滚到底部"庙主通道" */
+  max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
 }
 .modal-content::before{content:'';position:absolute;inset:6px;border:1px solid rgba(201,162,75,.1);pointer-events:none}
 .modal-close{position:absolute;top:14px;right:16px;font-size:18px;color:var(--ink-2);transition:var(--tr)}
@@ -714,5 +716,14 @@ footer{border-top:1px solid var(--line);background:var(--bg-0);padding:40px 20px
   .charity-stat-num{font-size:20px}
   .result-card{padding:22px 18px}
   .poem-line{font-size:16px;letter-spacing:3px}
-  .login-buttons{grid-template-columns:1fr}
+  /* 手机登录弹窗：压缩间距，让"庙主通道"尽量上移 */
+  .modal-content{padding:24px 20px;max-height:calc(100dvh - 16px)}
+  .modal-content h3{font-size:19px}
+  .login-buttons{gap:7px;margin:14px 0}
+  .btn-social{padding:9px;font-size:12px}
+  .admin-login{margin:14px 0 4px;padding-top:12px}
+  .admin-login-divider{margin-bottom:10px}
+  .admin-login-fields{gap:7px}
+  .admin-login-fields input{padding:10px 12px;font-size:14px}
+  .admin-login-btn{margin-top:9px;padding:11px}
 }
